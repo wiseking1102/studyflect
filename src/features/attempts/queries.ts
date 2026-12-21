@@ -150,6 +150,15 @@ export async function loadPaper(
         .maybeSingle()
     : { data: null };
 
+  const templateRow = templateData as {
+    code: string;
+    name: string;
+    question_count: number;
+    duration_seconds: number;
+    is_sample: boolean;
+    notes: string | null;
+  } | null;
+
   const questions: PaperQuestion[] = items.map((item) => {
     const version = versionById.get(item.version_id);
     const subject = subjectById.get(item.subject_id);
@@ -186,8 +195,15 @@ export async function loadPaper(
     startedAt: attempt.started_at ?? new Date().toISOString(),
     expiresAt: attempt.expires_at ?? new Date().toISOString(),
     serverNow: new Date().toISOString(),
-    template: templateData
-      ? (templateData as Paper["template"])
+    template: templateRow
+      ? {
+          code: templateRow.code,
+          name: templateRow.name,
+          questionCount: templateRow.question_count,
+          durationSeconds: templateRow.duration_seconds,
+          isSample: templateRow.is_sample,
+          notes: templateRow.notes,
+        }
       : null,
     questions,
     responses: responseMap,

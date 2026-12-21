@@ -29,27 +29,27 @@ export async function listRecentAttempts(
     .order("submitted_at", { ascending: false })
     .limit(limit);
 
+  type ResultRow = {
+    correct: number;
+    wrong: number;
+    unanswered: number;
+    total: number;
+    duration_seconds: number;
+  };
+
   const rows = (data ?? []) as unknown as {
     id: string;
     mode: AttemptSummary["mode"];
     status: string;
     submitted_at: string | null;
-    attempt_results:
-      | {
-          correct: number;
-          wrong: number;
-          unanswered: number;
-          total: number;
-          duration_seconds: number;
-        }
-      | { correct: number }[]
-      | null;
+    attempt_results: unknown;
   }[];
 
   return rows.map((row) => {
-    const result = Array.isArray(row.attempt_results)
-      ? row.attempt_results[0]
-      : row.attempt_results;
+    const planner = row.attempt_results;
+    const result = (
+      Array.isArray(planner) ? planner[0] : planner
+    ) as ResultRow | null | undefined;
     return {
       id: row.id,
       mode: row.mode,
