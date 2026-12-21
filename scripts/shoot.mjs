@@ -66,7 +66,7 @@ const { sessionId } = await send("Target.attachToTarget", {
 
 await send(
   "Emulation.setDeviceMetricsOverride",
-  { width, height, deviceScaleFactor: 2, mobile },
+  { width, height, deviceScaleFactor: 1, mobile },
   sessionId,
 );
 await send("Page.enable", {}, sessionId);
