@@ -8,6 +8,8 @@ const out = process.argv[3];
 const width = Number(process.argv[4] ?? 390);
 const height = Number(process.argv[5] ?? 844);
 const mobile = width < 500;
+const script = process.argv[6] ?? "";
+const fullPage = process.argv[7] !== "viewport";
 
 const chrome = spawn(CHROME, [
   "--headless=new",
@@ -72,9 +74,13 @@ await send(
 await send("Page.enable", {}, sessionId);
 await send("Page.navigate", { url }, sessionId);
 await sleep(5000);
+if (script) {
+  await send("Runtime.evaluate", { expression: script }, sessionId);
+  await sleep(800);
+}
 const { data } = await send(
   "Page.captureScreenshot",
-  { format: "png", captureBeyondViewport: true },
+  { format: "png", captureBeyondViewport: fullPage },
   sessionId,
 );
 const metrics = await send(
