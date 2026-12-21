@@ -108,8 +108,8 @@ export function SampleQuestionMoment({
           </div>
         </div>
 
-        <div className="space-y-12">
-          <article className="min-h-[15rem]">
+        <div className="space-y-8 md:space-y-12">
+          <article className="md:min-h-[15rem]">
             <p className="numbers text-[0.8125rem] font-semibold text-primary">
               01
             </p>
@@ -127,7 +127,7 @@ export function SampleQuestionMoment({
             </p>
           </article>
 
-          <article className="min-h-[15rem]">
+          <article className="md:min-h-[15rem]">
             <p className="numbers text-[0.8125rem] font-semibold text-primary">
               02
             </p>
@@ -157,7 +157,7 @@ export function SampleQuestionMoment({
             )}
           </article>
 
-          <article className="min-h-[15rem]">
+          <article className="md:min-h-[15rem]">
             <p className="numbers text-[0.8125rem] font-semibold text-primary">
               03
             </p>
