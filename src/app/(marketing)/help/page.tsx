@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SUPPORT_EMAIL } from "@/config/brand";
+
+export const metadata: Metadata = { title: "Help" };
+
+const faqs = [
+  {
+    question: "Do I need an account to try a question?",
+    answer:
+      "No. The sample on the home page works without an account. An account stores your subjects, attempts and revision list.",
+  },
+  {
+    question: "My answers did not save. What happened?",
+    answer:
+      "The screen shows Saving, Saved or Offline. Offline means the answers are kept on this device and will retry. Do not clear your browser data while the indicator says Offline.",
+  },
+  {
+    question: "Can I sit an exam on my phone?",
+    answer:
+      "Yes. The exam screen is built for phones first, with a question map in a bottom drawer and a fixed action bar.",
+  },
+  {
+    question: "Why do you show raw scores, not a JAMB score?",
+    answer:
+      "JAMB calculates its own scores. We show correct, wrong and unanswered counts with the number of questions, so the number means something you can check.",
+  },
+  {
+    question: "Are the questions real past questions?",
+    answer:
+      "Sample items in this build are original and fictional, and they are labelled SAMPLE. We do not copy other publishers' banks.",
+  },
+  {
+    question: "Can a parent pay for the student?",
+    answer:
+      "A parent payment link is planned. It asks for the minimum details and sends the receipt to the parent.",
+  },
+  {
+    question: "Do you use the JAMB logo?",
+    answer:
+      "No. We are independent and we do not use official marks.",
+  },
+];
+
+export default function HelpPage() {
+  return (
+    <div className="mx-auto w-full max-w-3xl px-4 py-14">
+      <h1 className="text-[1.75rem]">Help</h1>
+      <p className="measure mt-3 text-ink-muted">
+        Short answers to the questions we get most.
+      </p>
+
+      <dl className="mt-8 divide-y divide-border border-y border-border">
+        {faqs.map((faq) => (
+          <div key={faq.question} className="py-5">
+            <dt className="text-base font-semibold text-ink">{faq.question}</dt>
+            <dd className="measure mt-2 text-ink-muted">{faq.answer}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="measure mt-8 text-sm text-ink-muted">
+        Still stuck? Write to{" "}
+        <Link href={`mailto:${SUPPORT_EMAIL}`} className="text-primary underline">
+          {SUPPORT_EMAIL}
+        </Link>
+        . This address is a placeholder until the domain is chosen.
+      </p>
+    </div>
+  );
+}
