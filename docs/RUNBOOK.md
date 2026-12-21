@@ -24,6 +24,17 @@
 3. In Supabase Auth, add the Vercel domain to the redirect URLs and enable email confirmation as needed.
 4. Set the function region close to the database region.
 
+## If the Vercel URL does not open on a network
+
+The site is live if `vercel inspect uniprep-tau.vercel.app` shows `Ready` and an
+HTTP tool from another network returns 200. Some networks block the default
+Vercel edge address `216.198.79.195`. Other Vercel edge addresses answer fine
+(for example `216.198.79.1`).
+
+On Windows, `open-uniprep.cmd` in the repo root opens Chrome with a resolver
+map to a reachable edge address. Another option is a custom domain with an A
+record to `216.198.79.1`.
+
 ## Auth checks after deploy
 
 1. Create an account, choose four subjects, finish the diagnostic.

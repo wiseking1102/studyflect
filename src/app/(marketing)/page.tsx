@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, MonitorCheck, NotebookPen, Timer } from "lucide-react";
 import { SampleQuestionMoment } from "@/components/marketing/sample-question";
+import { ExamPreview } from "@/components/marketing/exam-preview";
 import { ButtonLink } from "@/components/ui/button";
 import { LANDING_SAMPLE } from "@/features/questions/sample";
 import { INDEPENDENCE_NOTICE, PRODUCT_NAME, TAGLINE } from "@/config/brand";
@@ -58,6 +59,7 @@ export default function LandingPage() {
           <p className="mx-auto mt-5 max-w-xl text-[0.8125rem] text-ink-muted">
             No NIN, no registration details, no promises about scores.
           </p>
+          <ExamPreview />
         </div>
       </section>
 
