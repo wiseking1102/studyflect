@@ -181,7 +181,8 @@ export async function startAttempt(
 
     const { data } = await query.limit(200);
     const pool = shuffle((data ?? []) as QuestionRow[]);
-    selected = pool.slice(0, 10);
+    const requested = input.count ?? 10;
+    selected = pool.slice(0, requested);
     durationSeconds = Math.max(120, 90 * Math.max(1, selected.length));
     topicId = input.topicId ?? null;
     configSnapshot = { count: selected.length, topicId };

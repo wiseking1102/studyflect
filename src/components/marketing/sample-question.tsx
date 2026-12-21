@@ -20,33 +20,43 @@ export function SampleQuestionMoment({
   return (
     <section
       aria-labelledby="sample-heading"
-      className="mx-auto w-full max-w-6xl px-4 py-16"
+      className="mx-auto w-full max-w-6xl px-5 py-20 sm:py-28"
     >
-      <h2 id="sample-heading" className="text-[1.375rem]">
-        Try one question now, before you sign up
-      </h2>
-      <p className="measure mt-2 text-ink-muted">
-        This is a sample item written by our team. Answer it, then scroll to see
-        how review works.
-      </p>
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="text-[0.9375rem] font-semibold text-primary">
+          See it work
+        </p>
+        <h2
+          id="sample-heading"
+          className="mt-2 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]"
+        >
+          Try one question now.
+          <br />
+          No account needed.
+        </h2>
+        <p className="measure mx-auto mt-4 text-[1.0625rem] text-ink-muted sm:text-[1.1875rem]">
+          This is a sample item written by our team. Answer it, then scroll to
+          see how review works.
+        </p>
+      </div>
 
-      <div className="mt-8 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
+      <div className="mt-14 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16">
         <div className="signature-sticky md:sticky md:top-24 md:self-start">
-          <div className="rounded-[12px] border border-border bg-surface p-6">
+          <div className="rounded-[24px] bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-medium text-ink-muted">
+              <p className="text-[0.8125rem] font-medium text-ink-muted">
                 {question.subject}
               </p>
-              <span className="rounded-[8px] border border-border px-2 py-0.5 text-[0.8125rem] font-medium text-ink-muted">
+              <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.04em] text-ink-muted">
                 {SAMPLE_LABEL}
               </span>
             </div>
-            <p className="mt-4 text-[1.1875rem] leading-[1.6] text-ink">
+            <p className="mt-5 text-[1.1875rem] leading-[1.55] tracking-[-0.014em] text-ink">
               {question.stem}
             </p>
             <fieldset className="mt-6">
               <legend className="sr-only">Answer options</legend>
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 {question.options.map((option) => {
                   const isSelected = selected === option.key;
                   const showCorrectness = stage >= 2 && Boolean(selected);
@@ -60,13 +70,13 @@ export function SampleQuestionMoment({
                         setStage(2);
                       }}
                       className={[
-                        "flex min-h-12 w-full items-start gap-3 rounded-[8px] border p-3 text-left text-base",
+                        "flex min-h-12 w-full items-start gap-3 rounded-[14px] border px-4 py-3 text-left text-base transition-colors duration-200",
                         isSelected
                           ? "border-primary bg-primary-tint"
-                          : "border-border-strong bg-surface hover:border-primary",
+                          : "border-border bg-surface hover:border-border-strong",
                       ].join(" ")}
                     >
-                      <span className="numbers font-medium text-ink-muted">
+                      <span className="numbers mt-0.5 text-[0.8125rem] font-semibold text-ink-muted">
                         {option.key}
                       </span>
                       <span className="flex-1 text-ink">{option.text}</span>
@@ -74,12 +84,12 @@ export function SampleQuestionMoment({
                         option.correct ? (
                           <Check
                             aria-label="Correct option"
-                            className="size-5 shrink-0 text-success"
+                            className="mt-0.5 size-5 shrink-0 text-success"
                           />
                         ) : isSelected ? (
                           <X
                             aria-label="Your choice, not correct"
-                            className="size-5 shrink-0 text-error"
+                            className="mt-0.5 size-5 shrink-0 text-error"
                           />
                         ) : null
                       ) : null}
@@ -88,19 +98,24 @@ export function SampleQuestionMoment({
                 })}
               </div>
             </fieldset>
-            <p aria-live="polite" className="mt-4 text-sm text-ink-muted">
+            <p aria-live="polite" className="mt-4 text-[0.8125rem] text-ink-muted">
               {selected
                 ? chosen?.correct
-                  ? "Correct. Stage 2 explains why each other option fails."
-                  : "Not correct. Stage 2 explains why each other option fails."
+                  ? "Correct. The next stage explains each option."
+                  : "Not correct. The next stage explains each option."
                 : "Pick an option to see how review works."}
             </p>
           </div>
         </div>
 
-        <div className="space-y-10">
-          <article className="min-h-[16rem]">
-            <h3 className="text-base font-semibold text-ink">1. Answer it</h3>
+        <div className="space-y-12">
+          <article className="min-h-[15rem]">
+            <p className="numbers text-[0.8125rem] font-semibold text-primary">
+              01
+            </p>
+            <h3 className="mt-1 text-[1.375rem] font-semibold tracking-[-0.02em]">
+              Answer it
+            </h3>
             <p className="measure mt-2 text-ink-muted">
               Read the stem first, then the options. One tap. No timer, no
               pressure. The exam screen uses the same layout, so nothing
@@ -112,21 +127,24 @@ export function SampleQuestionMoment({
             </p>
           </article>
 
-          <article className="min-h-[16rem]">
-            <h3 className="text-base font-semibold text-ink">
-              2. See why each option is right or wrong
+          <article className="min-h-[15rem]">
+            <p className="numbers text-[0.8125rem] font-semibold text-primary">
+              02
+            </p>
+            <h3 className="mt-1 text-[1.375rem] font-semibold tracking-[-0.02em]">
+              See why each option is right or wrong
             </h3>
             {selected ? (
-              <ul className="mt-3 space-y-3">
+              <ul className="mt-3 space-y-2.5">
                 {question.options.map((option) => (
                   <li
                     key={option.key}
-                    className="rounded-[8px] border border-border bg-surface p-3"
+                    className="rounded-[14px] bg-surface p-4 shadow-[var(--shadow-soft)]"
                   >
-                    <p className="text-sm font-medium text-ink">
+                    <p className="text-sm font-semibold text-ink">
                       {option.key}. {option.correct ? "Correct" : "Not correct"}
                     </p>
-                    <p className="measure mt-1 text-sm text-ink-muted">
+                    <p className="measure mt-1 text-sm leading-relaxed text-ink-muted">
                       {option.why}
                     </p>
                   </li>
@@ -139,9 +157,12 @@ export function SampleQuestionMoment({
             )}
           </article>
 
-          <article className="min-h-[16rem]">
-            <h3 className="text-base font-semibold text-ink">
-              3. Get the next revision step
+          <article className="min-h-[15rem]">
+            <p className="numbers text-[0.8125rem] font-semibold text-primary">
+              03
+            </p>
+            <h3 className="mt-1 text-[1.375rem] font-semibold tracking-[-0.02em]">
+              Get the next revision step
             </h3>
             <p className="measure mt-2 text-ink-muted">
               {selected

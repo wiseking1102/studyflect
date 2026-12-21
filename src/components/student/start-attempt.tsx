@@ -10,6 +10,7 @@ type Props = {
   subjectId?: string;
   topicId?: string;
   templateId?: string;
+  count?: number;
   label: string;
   size?: "md" | "lg";
   variant?: "primary" | "secondary";
@@ -20,6 +21,7 @@ export function StartAttempt({
   subjectId,
   topicId,
   templateId,
+  count,
   label,
   size = "md",
   variant = "primary",
@@ -35,7 +37,7 @@ export function StartAttempt({
       const response = await fetch("/api/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mode, subjectId, topicId, templateId }),
+        body: JSON.stringify({ mode, subjectId, topicId, templateId, count }),
       });
       const data = (await response.json()) as { url?: string; error?: string };
       if (!response.ok || !data.url) {

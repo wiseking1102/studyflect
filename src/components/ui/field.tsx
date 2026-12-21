@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 
 const control =
-  "min-h-12 w-full rounded-[8px] border border-border-strong bg-surface px-3 text-base text-ink placeholder:text-ink-muted";
+  "min-h-12 w-full rounded-[12px] border border-border bg-surface px-4 text-base text-ink placeholder:text-ink-muted transition-colors duration-200 hover:border-border-strong focus:border-primary";
 
 export function Input({ className = "", ...props }: ComponentProps<"input">) {
   return <input className={[control, className].join(" ")} {...props} />;
@@ -31,7 +31,7 @@ export function Label({ className = "", ...props }: ComponentProps<"label">) {
 export function FieldError({ children }: { children?: string }) {
   if (!children) return null;
   return (
-    <p role="alert" className="mt-1 text-sm text-error">
+    <p role="alert" className="mt-2 text-sm text-error">
       {children}
     </p>
   );
@@ -39,5 +39,5 @@ export function FieldError({ children }: { children?: string }) {
 
 export function FieldHint({ children }: { children?: string }) {
   if (!children) return null;
-  return <p className="mt-1 text-[0.8125rem] text-ink-muted">{children}</p>;
+  return <p className="mt-2 text-[0.8125rem] text-ink-muted">{children}</p>;
 }

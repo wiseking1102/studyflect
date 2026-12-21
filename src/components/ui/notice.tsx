@@ -3,8 +3,8 @@ type Tone = "info" | "warn" | "error" | "success";
 const tones: Record<Tone, string> = {
   info: "border-border bg-surface text-ink-muted",
   warn: "border-amber bg-amber-tint text-amber-ink",
-  error: "border-error bg-surface text-error",
-  success: "border-success bg-surface text-success",
+  error: "border-error/40 bg-surface text-error",
+  success: "border-success/40 bg-surface text-success",
 };
 
 export function Notice({
@@ -17,7 +17,7 @@ export function Notice({
   children: React.ReactNode;
 }) {
   return (
-    <div className={["rounded-[8px] border p-4 text-sm", tones[tone]].join(" ")}>
+    <div className={["rounded-[14px] border p-4 text-[0.9375rem] leading-relaxed", tones[tone]].join(" ")}>
       {title ? <p className="font-semibold text-ink">{title}</p> : null}
       <div className={title ? "mt-1" : undefined}>{children}</div>
     </div>
@@ -34,10 +34,10 @@ export function StateBlock({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[12px] border border-border bg-surface p-6">
+    <div className="panel p-6 sm:p-8">
       <h2 className="text-[1.375rem]">{title}</h2>
       <div className="measure mt-2 text-ink-muted">{children}</div>
-      {action ? <div className="mt-4">{action}</div> : null}
+      {action ? <div className="mt-5">{action}</div> : null}
     </div>
   );
 }

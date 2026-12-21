@@ -28,7 +28,7 @@ export function Tabs({
     <div
       role="tablist"
       aria-label={label}
-      className="flex gap-1 overflow-x-auto border-b border-border"
+      className="inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface-muted p-1"
     >
       {items.map((item, index) => {
         const selected = item.id === activeId;
@@ -56,15 +56,15 @@ export function Tabs({
               }
             }}
             className={[
-              "min-h-11 shrink-0 border-b-2 px-3 text-sm font-medium",
+              "min-h-10 shrink-0 rounded-full px-4 text-sm font-medium transition-colors duration-200",
               selected
-                ? "border-primary text-primary"
-                : "border-transparent text-ink-muted hover:text-ink",
+                ? "bg-surface text-ink shadow-[var(--shadow-soft)]"
+                : "text-ink-muted hover:text-ink",
             ].join(" ")}
           >
             {item.label}
             {typeof item.count === "number" ? (
-              <span className="numbers ml-1 text-ink-muted">({item.count})</span>
+              <span className="numbers ml-1.5 text-ink-muted">({item.count})</span>
             ) : null}
           </button>
         );

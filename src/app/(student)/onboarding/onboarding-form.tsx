@@ -44,18 +44,18 @@ export function OnboardingForm({
   const remaining = 4 - selected.length;
 
   return (
-    <form action={formAction} className="mt-6">
+    <form action={formAction} className="mt-8">
       <fieldset>
-        <legend className="text-base font-semibold text-ink">
+        <legend className="text-[1.0625rem] font-semibold text-ink">
           Subjects ({selected.length} of 4 chosen)
         </legend>
         {english ? (
-          <p className="mt-1 text-sm text-ink-muted">
+          <p className="mt-1 text-[0.8125rem] text-ink-muted">
             {english.name} is included in every paper.
           </p>
         ) : null}
 
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
           {english ? <SubjectOption subject={english} checked locked /> : null}
           {others.map((subject) => (
             <SubjectOption
@@ -75,11 +75,15 @@ export function OnboardingForm({
 
       {state.error ? <FieldError>{state.error}</FieldError> : null}
 
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <Button type="submit" disabled={pending || selected.length !== 4}>
+      <div className="mt-8 flex flex-wrap items-center gap-4">
+        <Button
+          type="submit"
+          size="lg"
+          disabled={pending || selected.length !== 4}
+        >
           {pending ? "Saving" : "Save subjects"}
         </Button>
-        <p className="text-sm text-ink-muted">
+        <p className="text-[0.8125rem] text-ink-muted">
           {remaining > 0
             ? `Choose ${remaining} more subject${remaining === 1 ? "" : "s"}.`
             : "Ready. The short diagnostic comes next."}
@@ -105,9 +109,9 @@ function SubjectOption({
   return (
     <label
       className={[
-        "flex min-h-14 cursor-pointer items-center gap-3 rounded-[8px] border px-4",
-        checked ? "border-primary bg-primary-tint" : "border-border-strong bg-surface",
-        disabled ? "cursor-not-allowed opacity-60" : "",
+        "flex min-h-16 cursor-pointer items-center gap-3 rounded-[18px] px-5 shadow-[var(--shadow-soft)] transition-colors",
+        checked ? "bg-primary-tint" : "bg-surface hover:bg-surface-muted",
+        disabled ? "cursor-not-allowed opacity-50" : "",
       ].join(" ")}
     >
       <input
@@ -117,7 +121,9 @@ function SubjectOption({
         onChange={onToggle}
         className="size-5 accent-[var(--primary)]"
       />
-      <span className="text-base text-ink">{subject.name}</span>
+      <span className="text-[1.0625rem] font-medium text-ink">
+        {subject.name}
+      </span>
       {locked ? (
         <span className="ml-auto text-[0.8125rem] text-ink-muted">Required</span>
       ) : null}

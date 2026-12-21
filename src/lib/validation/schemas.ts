@@ -22,6 +22,7 @@ export const startAttemptSchema = z.object({
   subjectId: z.string().uuid().optional(),
   topicId: z.string().uuid().optional(),
   templateId: z.string().uuid().optional(),
+  count: z.number().int().min(1).max(40).optional(),
   questionIds: z.array(z.string().uuid()).max(50).optional(),
 });
 

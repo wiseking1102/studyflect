@@ -47,11 +47,15 @@ export default async function ResultsPage({
   );
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-12">
       <header>
-        <p className="text-sm text-ink-muted">{modeLabel[result.mode]}</p>
-        <h1 className="mt-1 text-[1.75rem]">Your result</h1>
-        <p className="measure mt-2 text-ink-muted">
+        <p className="text-[0.9375rem] font-semibold text-primary">
+          {modeLabel[result.mode]}
+        </p>
+        <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem]">
+          Your result
+        </h1>
+        <p className="measure mt-3 text-ink-muted">
           Raw counts from your answers. The denominator is the number of
           questions in this paper. We do not calculate a JAMB score.
         </p>
@@ -61,40 +65,52 @@ export default async function ResultsPage({
         <h2 id="counts" className="sr-only">
           Counts
         </h2>
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div className="rounded-[12px] border border-success bg-surface p-4">
-            <dt className="text-sm text-ink-muted">Correct</dt>
-            <dd className="numbers mt-1 text-2xl font-semibold text-ink">
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div className="rounded-[18px] bg-surface p-5 shadow-[var(--shadow-soft)]">
+            <dt className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink-muted">
+              <span aria-hidden="true" className="size-2 rounded-full bg-success" />
+              Correct
+            </dt>
+            <dd className="numbers mt-2 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-ink">
               {result.correct}
-              <span className="text-base font-normal text-ink-muted">
+              <span className="text-[1.0625rem] font-normal text-ink-muted">
                 {" "}
                 / {result.total}
               </span>
             </dd>
           </div>
-          <div className="rounded-[12px] border border-error bg-surface p-4">
-            <dt className="text-sm text-ink-muted">Wrong</dt>
-            <dd className="numbers mt-1 text-2xl font-semibold text-ink">
+          <div className="rounded-[18px] bg-surface p-5 shadow-[var(--shadow-soft)]">
+            <dt className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink-muted">
+              <span aria-hidden="true" className="size-2 rounded-full bg-error" />
+              Wrong
+            </dt>
+            <dd className="numbers mt-2 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-ink">
               {result.wrong}
-              <span className="text-base font-normal text-ink-muted">
+              <span className="text-[1.0625rem] font-normal text-ink-muted">
                 {" "}
                 / {result.total}
               </span>
             </dd>
           </div>
-          <div className="rounded-[12px] border border-border bg-surface p-4">
-            <dt className="text-sm text-ink-muted">Unanswered</dt>
-            <dd className="numbers mt-1 text-2xl font-semibold text-ink">
+          <div className="rounded-[18px] bg-surface p-5 shadow-[var(--shadow-soft)]">
+            <dt className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink-muted">
+              <span aria-hidden="true" className="size-2 rounded-full bg-border-strong" />
+              Unanswered
+            </dt>
+            <dd className="numbers mt-2 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-ink">
               {result.unanswered}
-              <span className="text-base font-normal text-ink-muted">
+              <span className="text-[1.0625rem] font-normal text-ink-muted">
                 {" "}
                 / {result.total}
               </span>
             </dd>
           </div>
-          <div className="rounded-[12px] border border-border bg-surface p-4">
-            <dt className="text-sm text-ink-muted">Time used</dt>
-            <dd className="numbers mt-1 text-2xl font-semibold text-ink">
+          <div className="rounded-[18px] bg-surface p-5 shadow-[var(--shadow-soft)]">
+            <dt className="flex items-center gap-2 text-[0.8125rem] font-medium text-ink-muted">
+              <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
+              Time used
+            </dt>
+            <dd className="numbers mt-2 text-[2rem] font-semibold leading-none tracking-[-0.03em] text-ink">
               {formatClock(result.durationSeconds)}
             </dd>
           </div>
@@ -155,11 +171,11 @@ export default async function ResultsPage({
           right or wrong, the topic, and one revision task.
         </p>
 
-        <ol className="mt-6 space-y-8">
+        <ol className="mt-6 space-y-5">
           {result.items.map((item, index) => (
             <li
               key={item.questionId}
-              className="border-t border-border pt-6"
+              className="rounded-[22px] bg-surface p-5 shadow-[var(--shadow-soft)] sm:p-7"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="numbers text-sm text-ink-muted">
@@ -189,11 +205,11 @@ export default async function ResultsPage({
                 </div>
               </div>
 
-              <p className="measure mt-2 text-[1.1875rem] leading-[1.6] text-ink">
+              <p className="measure mt-3 text-[1.1875rem] leading-[1.55] tracking-[-0.014em] text-ink">
                 {item.stem}
               </p>
 
-              <ul className="measure mt-3 space-y-2">
+              <ul className="measure mt-4 space-y-2">
                 {item.options.map((option) => {
                   const isCorrect = option.label === item.correctOption;
                   const isChosen = option.label === item.selected;
@@ -201,12 +217,12 @@ export default async function ResultsPage({
                     <li
                       key={option.label}
                       className={[
-                        "rounded-[8px] border p-3",
+                        "rounded-[14px] border p-3.5",
                         isCorrect
                           ? "border-success bg-surface"
                           : isChosen
                             ? "border-error bg-surface"
-                            : "border-border bg-surface",
+                            : "border-border bg-surface-muted",
                       ].join(" ")}
                     >
                       <p className="text-sm font-medium text-ink">
@@ -246,11 +262,11 @@ export default async function ResultsPage({
         </ol>
       </section>
 
-      <div className="flex flex-wrap gap-3 border-t border-border pt-6">
-        <ButtonLink href="/revision">
+      <div className="flex flex-wrap items-center gap-3">
+        <ButtonLink href="/revision" size="lg">
           Open revision list
         </ButtonLink>
-        <ButtonLink href="/dashboard" variant="secondary">
+        <ButtonLink href="/dashboard" variant="secondary" size="lg">
           Back to dashboard
         </ButtonLink>
         {result.mode === "practice" ? (

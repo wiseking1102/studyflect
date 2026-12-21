@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getProfileContext } from "@/features/auth/profile";
 import { createAdminSupabase } from "@/lib/supabase/server";
@@ -35,10 +34,13 @@ export default async function MockPage() {
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <header>
-        <h1 className="text-[1.75rem]">Full mocks</h1>
-        <p className="measure mt-2 text-ink-muted">
+        <p className="text-[0.9375rem] font-semibold text-primary">Exam mode</p>
+        <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem]">
+          Full mocks
+        </h1>
+        <p className="measure mt-3 text-ink-muted">
           A mock runs on the exam screen with a server-timed clock. You see your
           raw counts and a full review after you submit.
         </p>
@@ -49,35 +51,35 @@ export default async function MockPage() {
           An administrator needs to seed an exam template before mocks can run.
         </Notice>
       ) : (
-        <ul className="space-y-4">
+        <ul className="space-y-5">
           {templates.map((template) => (
-            <li
-              key={template.id}
-              className="rounded-[12px] border border-border bg-surface p-6"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-[1.375rem]">{template.name}</h2>
+            <li key={template.id} className="panel p-7 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="text-[1.5rem] tracking-[-0.025em]">
+                  {template.name}
+                </h2>
                 {template.is_sample ? (
-                  <span className="rounded-[8px] border border-border px-2 py-0.5 text-[0.8125rem] text-ink-muted">
+                  <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.04em] text-ink-muted">
                     {SAMPLE_LABEL}
                   </span>
                 ) : null}
               </div>
-              <p className="numbers mt-2 text-sm text-ink-muted">
-                {template.question_count} questions ·{" "}
-                {Math.round(template.duration_seconds / 60)} minutes · options A
-                to D
+              <p className="numbers mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.9375rem] text-ink-muted">
+                <span>{template.question_count} questions</span>
+                <span>{Math.round(template.duration_seconds / 60)} minutes</span>
+                <span>Options A to D</span>
               </p>
               {template.notes ? (
-                <p className="measure mt-2 text-sm text-ink-muted">
+                <p className="measure mt-3 text-[0.9375rem] leading-relaxed text-ink-muted">
                   {template.notes}
                 </p>
               ) : null}
-              <div className="mt-4">
+              <div className="mt-6">
                 <StartAttempt
                   mode="mock"
                   templateId={template.id}
                   label="Start this mock"
+                  size="lg"
                 />
               </div>
             </li>
@@ -85,16 +87,10 @@ export default async function MockPage() {
         </ul>
       )}
 
-      <p className="measure text-[0.8125rem] text-ink-muted">
+      <p className="measure text-[0.8125rem] leading-relaxed text-ink-muted">
         Exam rules come from the template in the database. The provisional 2026
         manual lists 180 questions and 7,200 seconds. Confirm the 2027 manual
         before you rely on a match.
-      </p>
-
-      <p>
-        <Link href="/dashboard" className="text-sm text-primary underline">
-          Back to dashboard
-        </Link>
       </p>
     </div>
   );

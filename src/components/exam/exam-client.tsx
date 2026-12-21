@@ -396,14 +396,17 @@ export function ExamClient({
       const key = event.key.toLowerCase();
       const open = dialogOpenRef.current;
 
+      // R cancels an accidental S and closes the submit dialog.
+      if (key === "r") {
+        event.preventDefault();
+        if (open) setDialogOpen(false);
+        return;
+      }
+
       if (open) {
         if (key === "y") {
           event.preventDefault();
           submitRef.current();
-        }
-        if (key === "r") {
-          event.preventDefault();
-          setDialogOpen(false);
         }
         return;
       }
@@ -420,17 +423,11 @@ export function ExamClient({
       } else if (key === "s") {
         event.preventDefault();
         setDialogOpen(true);
-      } else if (key === "r") {
-        event.preventDefault();
-        const firstOpen = questions.findIndex(
-          (question) => !answers[question.questionId],
-        );
-        goToIndex(firstOpen >= 0 ? firstOpen : 0);
       }
     };
     window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
-  }, [answers, current, goToIndex, goToPosition, questions, selectOption, shortcuts]);
+  }, [current, goToPosition, selectOption, shortcuts]);
 
   const saveLabel =
     saveState === "saved"
@@ -440,9 +437,9 @@ export function ExamClient({
         : "Offline (answers kept on this device)";
 
   return (
-    <div className="flex min-h-dvh flex-col md:h-dvh md:overflow-hidden">
-      <div className="border-b border-border bg-surface">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2">
+    <div className="flex min-h-dvh flex-col bg-page md:h-dvh md:overflow-hidden">
+      <div className="frosted-light border-b border-black/[0.06]">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
           <div className="min-w-0 flex-1">
             <Tabs
               label="Subjects"
@@ -460,14 +457,16 @@ export function ExamClient({
             />
           </div>
           <div className="flex items-center gap-4 pb-1">
-            <p aria-live="off" className="text-sm text-ink-muted">
+            <p aria-live="off" className="text-[0.8125rem] text-ink-muted">
               <span className="sr-only">Save status: </span>
               {saveLabel}
             </p>
             {isPractice ? (
-              <p className="text-sm font-medium text-ink">Practice mode</p>
+              <p className="rounded-full bg-primary-tint px-3 py-1 text-[0.8125rem] font-semibold text-primary">
+                Practice mode
+              </p>
             ) : (
-              <p className="numbers rounded-[8px] border border-border-strong px-3 py-1 text-base font-semibold text-ink">
+              <p className="numbers rounded-full bg-inverse-surface px-3.5 py-1 text-[0.9375rem] font-semibold text-inverse-ink">
                 <span className="sr-only">Time left: </span>
                 {formatClock(remaining)}
               </p>
@@ -476,10 +475,10 @@ export function ExamClient({
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 gap-8 px-4 py-6 pb-28 md:overflow-hidden md:pb-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 gap-8 px-4 py-5 pb-28 md:overflow-hidden md:pb-5">
         <main className="min-w-0 flex-1 md:overflow-y-auto md:pr-2">
           {current ? (
-            <article>
+            <article className="rounded-[24px] bg-surface p-5 shadow-[var(--shadow-soft)] sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="numbers text-sm text-ink-muted">
                   Question {current.position} of {questions.length}
@@ -507,7 +506,7 @@ export function ExamClient({
                 </div>
               ) : null}
 
-              <h1 className="measure mt-4 text-[1.1875rem] font-[450] leading-[1.6] text-ink">
+              <h1 className="measure mt-4 text-[1.25rem] font-[450] leading-[1.55] tracking-[-0.014em] text-ink sm:text-[1.3125rem]">
                 {current.stem}
               </h1>
 
@@ -528,10 +527,10 @@ export function ExamClient({
                         aria-pressed={selected}
                         onClick={() => selectOption(option.label)}
                         className={[
-                          "flex min-h-12 w-full items-start gap-3 rounded-[8px] border p-3 text-left text-base",
+                          "flex min-h-14 w-full items-start gap-3 rounded-[14px] border px-4 py-3.5 text-left text-[1.0625rem] transition-colors duration-200",
                           selected
                             ? "border-primary bg-primary-tint text-ink"
-                            : "border-border-strong bg-surface text-ink hover:border-primary",
+                            : "border-border bg-surface text-ink hover:border-border-strong",
                           showRight ? "border-success" : "",
                           showWrong ? "border-error" : "",
                         ].join(" ")}
@@ -622,8 +621,8 @@ export function ExamClient({
           )}
         </main>
 
-        <aside className="hidden w-64 shrink-0 md:block md:overflow-y-auto">
-          <h2 className="text-sm font-semibold text-ink">Question map</h2>
+        <aside className="hidden w-64 shrink-0 rounded-[24px] bg-surface p-5 shadow-[var(--shadow-soft)] md:block md:overflow-y-auto">
+          <h2 className="text-[0.9375rem] font-semibold text-ink">Question map</h2>
           <div className="mt-3">
             <QuestionMap
               questions={questions.map((question) => ({
@@ -643,9 +642,9 @@ export function ExamClient({
             </Button>
           </div>
           {shortcuts ? (
-            <p className="mt-4 text-[0.8125rem] text-ink-muted">
+            <p className="mt-4 text-[0.8125rem] leading-relaxed text-ink-muted">
               Keys: A to D select, N next, P previous, S submit, Y confirm, R
-              first unanswered.
+              cancel submit.
             </p>
           ) : null}
         </aside>

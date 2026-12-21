@@ -1,17 +1,30 @@
+/*
+ * Colour tokens. Every colour in the app comes from this file.
+ * Character: Apple-style calm. White and soft grey surfaces, near-black type,
+ * one blue accent, generous space, no gradients or neon.
+ */
 :root {
-  --ink: #101828;
-  --ink-muted: #475467;
-  --page: #f6f8fc;
+  --ink: #1d1d1f;
+  --ink-muted: #6e6e73;
+  --page: #f5f5f7;
   --surface: #ffffff;
-  --primary: #2457c5;
-  --primary-hover: #1d47a3;
-  --primary-tint: #e9effb;
-  --border: #d5dbe6;
-  --border-strong: #7d8798;
+  --surface-muted: #f5f5f7;
+  --primary: #0071e3;
+  --primary-hover: #0066cc;
+  --primary-tint: #e8f2fd;
+  --border: #d2d2d7;
+  --border-strong: #86868b;
   --success: #16803d;
   --error: #b42318;
   --teal: #0f766e;
   --amber: #f4b740;
   --amber-tint: #fdf3dc;
   --amber-ink: #6b4e00;
+  --inverse-surface: #1d1d1f;
+  --inverse-ink: #f5f5f7;
+  --inverse-muted: #a1a1a6;
+  --focus-ring: #0071e3;
+  --overlay: rgba(29, 29, 31, 0.4);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-overlay: 0 12px 48px rgba(0, 0, 0, 0.18);
 }

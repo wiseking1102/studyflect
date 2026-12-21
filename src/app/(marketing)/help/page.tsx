@@ -44,15 +44,21 @@ const faqs = [
 
 export default function HelpPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-14">
-      <h1 className="text-[1.75rem]">Help</h1>
-      <p className="measure mt-3 text-ink-muted">
+    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+      <p className="text-[0.9375rem] font-semibold text-primary">Support</p>
+      <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
+        Help
+      </h1>
+      <p className="measure mt-3 text-[1.0625rem] text-ink-muted">
         Short answers to the questions we get most.
       </p>
 
-      <dl className="mt-8 divide-y divide-border border-y border-border">
+      <dl className="mt-8 overflow-hidden rounded-[24px] bg-surface shadow-[var(--shadow-soft)]">
         {faqs.map((faq) => (
-          <div key={faq.question} className="py-5">
+          <div
+            key={faq.question}
+            className="border-b border-black/[0.06] px-6 py-5 last:border-b-0"
+          >
             <dt className="text-base font-semibold text-ink">{faq.question}</dt>
             <dd className="measure mt-2 text-ink-muted">{faq.answer}</dd>
           </div>

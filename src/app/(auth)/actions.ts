@@ -52,10 +52,12 @@ export async function signUpAction(
     return { error: "Enter a valid email address and a password of at least 8 characters." };
   }
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const supabase = await createServerSupabase();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
+    options: { emailRedirectTo: `${siteUrl}/sign-in` },
   });
 
   if (error) {
@@ -84,9 +86,10 @@ export async function recoverAction(
   const parsed = emailSchema.safeParse({ email: formData.get("email") });
   if (!parsed.success) return { error: "Enter a valid email address." };
 
+  const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
   const supabase = await createServerSupabase();
   await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-    redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? ""}/sign-in`,
+    redirectTo: `${siteUrl}/sign-in`,
   });
 
   return {

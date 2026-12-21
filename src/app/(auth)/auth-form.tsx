@@ -21,7 +21,7 @@ const copy = {
     footer: (
       <>
         New here?{" "}
-        <Link href="/sign-up" className="text-primary underline">
+        <Link href="/sign-up" className="text-primary hover:underline">
           Create an account
         </Link>
       </>
@@ -34,7 +34,7 @@ const copy = {
     footer: (
       <>
         Already have an account?{" "}
-        <Link href="/sign-in" className="text-primary underline">
+        <Link href="/sign-in" className="text-primary hover:underline">
           Sign in
         </Link>
       </>
@@ -45,7 +45,7 @@ const copy = {
     submit: "Send recovery link",
     password: "",
     footer: (
-      <Link href="/sign-in" className="text-primary underline">
+      <Link href="/sign-in" className="text-primary hover:underline">
         Back to sign in
       </Link>
     ),
@@ -57,9 +57,11 @@ export function AuthForm({ mode, action, next }: Props) {
   const text = copy[mode];
 
   return (
-    <div>
-      <h1 className="text-[1.75rem]">{text.title}</h1>
-      <p className="mt-2 text-sm text-ink-muted">
+    <div className="rounded-[24px] bg-surface p-7 shadow-[var(--shadow-soft)] sm:p-9">
+      <h1 className="text-[2rem] leading-[1.08] tracking-[-0.03em]">
+        {text.title}
+      </h1>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
         {mode === "sign-up"
           ? "We ask for an email and a password. Nothing else."
           : mode === "recover"
@@ -70,7 +72,9 @@ export function AuthForm({ mode, action, next }: Props) {
       <form action={formAction} className="mt-6 space-y-4" noValidate>
         {next ? <input type="hidden" name="next" value={next} /> : null}
         <div>
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email" className="text-[0.9375rem]">
+            Email
+          </Label>
           <Input
             id="email"
             name="email"
@@ -78,12 +82,14 @@ export function AuthForm({ mode, action, next }: Props) {
             autoComplete="email"
             inputMode="email"
             required
-            className="mt-1"
+            className="mt-1.5"
           />
         </div>
         {mode !== "recover" ? (
           <div>
-            <Label htmlFor="password">{text.password}</Label>
+            <Label htmlFor="password" className="text-[0.9375rem]">
+              {text.password}
+            </Label>
             <Input
               id="password"
               name="password"
@@ -91,7 +97,7 @@ export function AuthForm({ mode, action, next }: Props) {
               autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
               minLength={8}
               required
-              className="mt-1"
+              className="mt-1.5"
             />
           </div>
         ) : null}
@@ -101,28 +107,28 @@ export function AuthForm({ mode, action, next }: Props) {
           <Notice tone="success">{state.message}</Notice>
         ) : null}
 
-        <Button type="submit" block disabled={pending}>
+        <Button type="submit" size="lg" block disabled={pending} className="mt-2">
           {pending ? "Working" : text.submit}
         </Button>
       </form>
 
-      <div className="mt-6 space-y-3 text-sm text-ink-muted">
+      <div className="mt-6 space-y-2.5 text-center text-[0.8125rem] text-ink-muted">
         <p>{text.footer}</p>
         {mode === "sign-in" ? (
           <p>
-            <Link href="/recover" className="text-primary underline">
+            <Link href="/recover" className="text-primary hover:underline">
               Forgot your password?
             </Link>
           </p>
         ) : null}
         {mode === "sign-up" ? (
-          <p>
+          <p className="leading-relaxed">
             By creating an account you accept the{" "}
-            <Link href="/terms" className="text-primary underline">
+            <Link href="/terms" className="text-primary hover:underline">
               terms
             </Link>{" "}
             and the{" "}
-            <Link href="/privacy" className="text-primary underline">
+            <Link href="/privacy" className="text-primary hover:underline">
               privacy notice
             </Link>
             . These are drafts until legal review finishes.

@@ -13,8 +13,13 @@ export default async function OnboardingPage() {
   }
   return (
     <div className="max-w-2xl">
-      <h1 className="text-[1.75rem]">Choose four subjects</h1>
-      <p className="measure mt-2 text-ink-muted">
+      <p className="text-[0.9375rem] font-semibold text-primary">
+        Set up
+      </p>
+      <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.5rem]">
+        Choose four subjects
+      </h1>
+      <p className="measure mt-3 text-ink-muted">
         Pick the four subjects you plan to sit. You can change them later in your
         profile. English is part of every UTME paper, so we add it for you.
       </p>

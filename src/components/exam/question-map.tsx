@@ -37,10 +37,10 @@ export function QuestionMap({
               aria-current={isCurrent ? "true" : undefined}
               aria-label={`Question ${question.position}. ${answered ? "Answered" : "Unanswered"}.${isFlagged ? " Flagged." : ""}`}
               className={[
-                "numbers relative flex min-h-11 items-center justify-center rounded-[8px] border text-sm font-medium",
+                "numbers relative flex min-h-11 items-center justify-center rounded-[12px] border text-sm font-medium transition-colors",
                 answered
                   ? "border-primary bg-primary text-white"
-                  : "border-border-strong bg-surface text-ink",
+                  : "border-border bg-surface-muted text-ink hover:border-border-strong",
                 isCurrent ? "outline outline-2 outline-offset-2 outline-primary" : "",
               ].join(" ")}
             >
@@ -56,7 +56,7 @@ export function QuestionMap({
         })}
       </div>
 
-      <dl className="mt-4 space-y-1.5 text-[0.8125rem] text-ink-muted">
+      <dl className="mt-4 space-y-2 text-[0.8125rem] text-ink-muted">
         <div className="flex items-center gap-2">
           <span className="inline-block size-4 rounded-[4px] border-2 border-primary bg-surface" />
           <dt>Current question</dt>

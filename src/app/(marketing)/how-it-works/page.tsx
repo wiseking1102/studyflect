@@ -32,20 +32,30 @@ export default function HowItWorksPage() {
   return (
     <>
       <ReadingProgress />
-      <div className="mx-auto w-full max-w-3xl px-4 py-14">
-        <h1 className="text-[1.75rem]">How it works</h1>
-        <p className="measure mt-3 text-ink-muted">
+      <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+        <p className="text-[0.9375rem] font-semibold text-primary">Guide</p>
+        <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
+          How it works
+        </h1>
+        <p className="measure mt-3 text-[1.0625rem] text-ink-muted">
           Four steps, from your first sample question to a study list that
           changes as you improve.
         </p>
 
-        <ol className="mt-10 space-y-8">
+        <ol className="mt-12 space-y-6">
           {steps.map((step) => (
-            <li key={step.title} className="flex gap-4">
-              <step.icon aria-hidden="true" className="mt-1 size-6 shrink-0 text-primary" />
+            <li
+              key={step.title}
+              className="flex gap-5 rounded-[22px] bg-surface p-6 shadow-[var(--shadow-soft)]"
+            >
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] bg-primary-tint text-primary">
+                <step.icon aria-hidden="true" className="size-5" />
+              </span>
               <div>
-                <h2 className="text-[1.375rem] font-semibold">{step.title}</h2>
-                <p className="measure mt-1 text-ink-muted">{step.body}</p>
+                <h2 className="text-[1.25rem] font-semibold tracking-[-0.02em]">
+                  {step.title}
+                </h2>
+                <p className="measure mt-1.5 text-ink-muted">{step.body}</p>
               </div>
             </li>
           ))}

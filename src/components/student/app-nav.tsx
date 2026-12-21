@@ -27,9 +27,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Student sections"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="frosted-light fixed inset-x-0 bottom-0 z-30 border-t border-black/[0.06] pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <ul className="mx-auto flex max-w-lg items-stretch justify-between px-1">
+      <ul className="mx-auto flex max-w-lg items-stretch justify-between px-2">
         {items.map((item) => {
           const active = isActive(pathname, item.href);
           return (
@@ -38,7 +38,7 @@ export function BottomNav() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[0.6875rem]",
+                  "flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[0.6875rem] font-medium transition-colors",
                   active ? "text-primary" : "text-ink-muted",
                 ].join(" ")}
               >
@@ -69,13 +69,13 @@ export function SideRail() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "flex min-h-12 items-center gap-3 rounded-[8px] px-3 text-sm font-medium",
+                  "flex min-h-11 items-center gap-3 rounded-full px-4 text-[0.9375rem] font-medium transition-colors",
                   active
                     ? "bg-primary-tint text-primary"
                     : "text-ink-muted hover:bg-surface hover:text-ink",
                 ].join(" ")}
               >
-                <item.icon aria-hidden="true" className="size-5" />
+                <item.icon aria-hidden="true" className="size-[1.15rem]" />
                 {item.label}
               </Link>
             </li>

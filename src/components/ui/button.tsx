@@ -1,24 +1,25 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary" | "quiet" | "danger";
-type Size = "md" | "lg";
+type Variant = "primary" | "secondary" | "quiet" | "danger" | "inverse";
+type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-[8px] font-medium transition-colors duration-[120ms] disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 select-none";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-primary text-white hover:bg-primary-hover border border-primary hover:border-primary-hover",
+  primary: "bg-primary text-white hover:bg-primary-hover",
   secondary:
-    "bg-surface text-ink border border-border-strong hover:bg-primary-tint",
+    "bg-surface-muted text-ink hover:bg-border/60",
   quiet: "bg-transparent text-primary hover:bg-primary-tint",
-  danger: "bg-error text-white border border-error hover:opacity-90",
+  danger: "bg-error text-white hover:opacity-90",
+  inverse: "bg-surface text-ink hover:bg-surface-muted",
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-12 px-4 text-base",
-  lg: "min-h-14 px-6 text-base",
+  sm: "min-h-10 px-4 text-sm",
+  md: "min-h-11 px-5 text-[0.9375rem]",
+  lg: "min-h-13 px-7 text-[1.0625rem]",
 };
 
 export type ButtonProps = ComponentProps<"button"> & {

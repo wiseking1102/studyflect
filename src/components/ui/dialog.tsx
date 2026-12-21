@@ -42,12 +42,16 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
-      className="w-[min(32rem,calc(100vw-2rem))] rounded-[12px] border border-border bg-surface p-6 text-ink shadow-lg backdrop:bg-ink/40"
+      className="w-[min(28rem,calc(100vw-2rem))] rounded-[20px] border-0 bg-surface p-6 text-ink shadow-[var(--shadow-overlay)] backdrop:bg-[var(--overlay)] backdrop:backdrop-blur-sm"
     >
-      <h2 id={titleId} className="text-[1.375rem]">
+      <h2 id={titleId} className="text-[1.375rem] font-semibold">
         {title}
       </h2>
-      {children ? <div className="mt-2 text-ink-muted">{children}</div> : null}
+      {children ? (
+        <div className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
+          {children}
+        </div>
+      ) : null}
       <div className="mt-6 flex flex-wrap justify-end gap-3">
         <Button variant="secondary" onClick={onClose} disabled={busy}>
           {cancelLabel}

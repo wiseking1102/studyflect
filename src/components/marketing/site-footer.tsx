@@ -3,6 +3,7 @@ import {
   INDEPENDENCE_NOTICE,
   LEGAL_ENTITY,
   PRODUCT_NAME,
+  TAGLINE,
 } from "@/config/brand";
 
 const groups = [
@@ -27,25 +28,28 @@ const groups = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto w-full max-w-6xl px-4 py-12">
+    <footer className="border-t border-black/[0.06] bg-page">
+      <div className="mx-auto w-full max-w-6xl px-5 py-14">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
-            <p className="text-lg font-semibold text-ink">{PRODUCT_NAME}</p>
-            <p className="measure mt-2 text-sm text-ink-muted">
-              Practice built for the computer-based UTME. Every answer comes
-              with an explanation and a next step.
+            <p className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink">
+              {PRODUCT_NAME}
+            </p>
+            <p className="measure mt-2 text-[0.8125rem] leading-relaxed text-ink-muted">
+              {TAGLINE}
             </p>
           </div>
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
-              <h2 className="text-sm font-semibold text-ink">{group.title}</h2>
-              <ul className="mt-3 space-y-1">
+              <h2 className="text-[0.8125rem] font-semibold text-ink">
+                {group.title}
+              </h2>
+              <ul className="mt-3 space-y-0.5">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="flex min-h-11 items-center text-sm text-ink-muted hover:text-ink"
+                      className="flex min-h-9 items-center text-[0.8125rem] text-ink-muted transition-colors hover:text-ink"
                     >
                       {link.label}
                     </Link>
@@ -55,11 +59,11 @@ export function SiteFooter() {
             </nav>
           ))}
         </div>
-        <div className="mt-10 border-t border-border pt-6">
-          <p className="measure text-[0.8125rem] text-ink-muted">
+        <div className="mt-12 border-t border-black/[0.06] pt-6">
+          <p className="measure text-[0.8125rem] leading-relaxed text-ink-muted">
             {INDEPENDENCE_NOTICE}
           </p>
-          <p className="mt-2 text-[0.8125rem] text-ink-muted">
+          <p className="mt-1.5 text-[0.8125rem] text-ink-muted">
             {LEGAL_ENTITY}. Sample questions are original and fictional.
           </p>
         </div>

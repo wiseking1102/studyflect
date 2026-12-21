@@ -9,17 +9,22 @@ export default function TermsPage() {
   return (
     <>
       <ReadingProgress />
-      <div className="mx-auto w-full max-w-3xl px-4 py-14">
-        <h1 className="text-[1.75rem]">Terms of use</h1>
+      <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+        <p className="text-[0.9375rem] font-semibold text-primary">Legal</p>
+        <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
+          Terms of use
+        </h1>
         <div className="mt-4">
           <Notice tone="warn" title="Draft for legal review">
             These terms are a draft. They will change after counsel reviews them.
           </Notice>
         </div>
 
-        <div className="mt-8 space-y-8">
+        <div className="mt-8 space-y-8 rounded-[24px] bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-9">
           <section>
-            <h2 className="text-[1.375rem]">Who may use the service</h2>
+            <h2 className="text-[1.375rem] tracking-[-0.02em]">
+              Who may use the service
+            </h2>
             <p className="measure mt-2 text-ink-muted">
               You may use {PRODUCT_NAME} if you can form a binding contract, or if
               a parent or guardian agrees on your behalf. One account per person.

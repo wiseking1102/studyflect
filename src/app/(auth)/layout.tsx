@@ -7,19 +7,25 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-border">
-        <div className="mx-auto flex min-h-16 w-full max-w-6xl items-center px-4">
-          <Link href="/" className="text-lg font-semibold text-ink">
+    <div className="flex min-h-dvh flex-col bg-page">
+      <header className="frosted sticky top-0 z-30 border-b border-black/[0.06]">
+        <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-center px-5 sm:h-13">
+          <Link
+            href="/"
+            className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
+          >
             {PRODUCT_NAME}
           </Link>
         </div>
       </header>
-      <main id="main" className="flex flex-1 items-start justify-center px-4 py-10">
-        <div className="w-full max-w-md">{children}</div>
+      <main
+        id="main"
+        className="flex flex-1 items-start justify-center px-5 py-12 sm:py-20"
+      >
+        <div className="w-full max-w-[26rem]">{children}</div>
       </main>
-      <footer className="border-t border-border">
-        <p className="mx-auto w-full max-w-3xl px-4 py-6 text-[0.8125rem] text-ink-muted">
+      <footer className="border-t border-black/[0.06]">
+        <p className="mx-auto w-full max-w-3xl px-5 py-6 text-center text-[0.8125rem] text-ink-muted">
           {INDEPENDENCE_NOTICE}
         </p>
       </footer>

@@ -5,17 +5,20 @@ export const metadata: Metadata = { title: "About" };
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-3xl px-4 py-14">
-      <h1 className="text-[1.75rem]">About {PRODUCT_NAME}</h1>
-      <p className="measure mt-3 text-ink-muted">
+    <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+      <p className="text-[0.9375rem] font-semibold text-primary">About</p>
+      <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
+        About {PRODUCT_NAME}
+      </h1>
+      <p className="measure mt-3 text-[1.0625rem] text-ink-muted">
         {PRODUCT_NAME} is a small team building a practice tool for candidates
         who will sit the computer-based UTME. We started from one problem: many
         candidates practise with a paper booklet, then meet a computer screen for
         the first time in the hall.
       </p>
 
-      <section className="mt-8">
-        <h2 className="text-[1.375rem]">What we care about</h2>
+      <section className="mt-10 rounded-[24px] bg-surface p-7 shadow-[var(--shadow-soft)]">
+        <h2 className="text-[1.5rem] tracking-[-0.025em]">What we care about</h2>
         <ul className="measure mt-3 space-y-2 text-ink-muted">
           <li>
             The screen should feel calm. An exam hall with a good tutor in it,
