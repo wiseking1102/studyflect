@@ -68,6 +68,7 @@ export async function startAttempt(
   const mode: AttemptMode = input.mode;
 
   let selected: QuestionRow[] = [];
+  let expectedQuestionCount: number | null = null;
   let durationSeconds = 0;
   let templateId: string | null = null;
   let subjectId: string | null = input.subjectId ?? null;
@@ -83,6 +84,7 @@ export async function startAttempt(
       };
     }
     templateId = template.id;
+    expectedQuestionCount = template.question_count;
     durationSeconds = template.duration_seconds;
     configSnapshot = {
       templateCode: template.code,
@@ -186,6 +188,17 @@ export async function startAttempt(
     durationSeconds = Math.max(120, 90 * Math.max(1, selected.length));
     topicId = input.topicId ?? null;
     configSnapshot = { count: selected.length, topicId };
+  }
+
+  if (
+    mode === "mock" &&
+    expectedQuestionCount !== null &&
+    selected.length !== expectedQuestionCount
+  ) {
+    return {
+      ok: false,
+      error: `This mock is not ready yet. Its template requires ${expectedQuestionCount} questions, but only ${selected.length} reviewed questions are available. Please try again after the question bank is updated.`,
+    };
   }
 
   if (selected.length === 0) {
