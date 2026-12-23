@@ -11,6 +11,26 @@ import { normalizePhoneNumber } from "@/lib/validation/phone";
 
 type Props = { mode: "sign-in" | "sign-up"; next?: string };
 
+function getPhoneSendErrorMessage(error: { code?: string; status?: number }) {
+  switch (error.code) {
+    case "phone_provider_disabled":
+      return "Phone sign-in is disabled in StudyFlect's Supabase settings. Enable the Phone provider under Authentication > Sign In / Providers.";
+    case "sms_send_failed":
+      return "Supabase could not deliver the SMS. The SMS provider is missing or its credentials or sender settings are invalid. Configure a provider under Supabase Authentication > Sign In / Providers > Phone.";
+    case "over_sms_send_rate_limit":
+      return "Too many verification messages have been requested. Wait a little before trying again.";
+    case "over_request_rate_limit":
+      return "Too many sign-in attempts have been made from this connection. Wait a few minutes and try again.";
+    case "invalid_phone":
+      return "That phone number was rejected. Enter it in international format, for example +2348012345678.";
+    default:
+      if (error.status === 429) {
+        return "Too many verification attempts. Wait a few minutes before trying again.";
+      }
+      return "We couldn't send the verification code. Check that the number is correct and that StudyFlect's SMS provider is configured.";
+  }
+}
+
 export function PhoneAuth({ mode, next }: Props) {
   const router = useRouter();
   const [phone, setPhone] = useState("");
@@ -41,15 +61,13 @@ export function PhoneAuth({ mode, next }: Props) {
         options: { shouldCreateUser: mode === "sign-up" },
       });
       if (sendError) {
-        setError(sendError.message.toLowerCase().includes("sms")
-          ? "We could not send an SMS. Phone verification may not be enabled yet. Please try email sign-in or contact support."
-          : "We could not send your verification code. Check the number and try again.");
+        setError(getPhoneSendErrorMessage(sendError));
         return;
       }
       setVerifiedPhone(normalized);
       setMessage("A verification code has been sent to " + normalized + ". It expires shortly.");
     } catch {
-      setError("We could not send your verification code. Please try again.");
+      setError("We couldn't contact the verification service. Check your connection and try again.");
     } finally {
       setPending(false);
     }
@@ -58,7 +76,7 @@ export function PhoneAuth({ mode, next }: Props) {
   async function verifyCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    if (!verifiedPhone || !/^\d{6}$/.test(otp)) {
+    if (!verifiedPhone || !/^\\d{6}$/.test(otp)) {
       setError("Enter the six-digit code sent to your phone.");
       return;
     }
@@ -71,13 +89,15 @@ export function PhoneAuth({ mode, next }: Props) {
         type: "sms",
       });
       if (verifyError) {
-        setError("That code is invalid or has expired. Request a new code and try again.");
+        setError(verifyError.code === "otp_expired"
+          ? "That code has expired. Request a new verification code."
+          : "That code is incorrect or has expired. Check it and try again.");
         return;
       }
       router.replace(mode === "sign-up" ? "/onboarding" : (next?.startsWith("/") && !next.startsWith("//") ? next : "/dashboard"));
       router.refresh();
     } catch {
-      setError("We could not verify that code. Please try again.");
+      setError("We couldn't verify the code. Check your connection and try again.");
     } finally {
       setPending(false);
     }
@@ -99,7 +119,7 @@ export function PhoneAuth({ mode, next }: Props) {
         <form onSubmit={verifyCode} className="space-y-4">
           <div>
             <Label htmlFor="otp">6-digit verification code</Label>
-            <Input id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="123456" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} required className="mt-1.5 tracking-[0.3em]" />
+            <Input id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="123456" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\\D/g, "").slice(0, 6))} required className="mt-1.5 tracking-[0.3em]" />
             <FieldHint>{"Sent to " + verifiedPhone + ". Check your SMS inbox."}</FieldHint>
           </div>
           {error ? <FieldError>{error}</FieldError> : null}
