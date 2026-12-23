@@ -21,7 +21,7 @@ Promise: Practise like it is exam day. Learn from every mistake. Know exactly wh
 
 Users: candidate (primary, may be a minor), parent (payer), content editor, reviewer, admin. Tutors and schools come later.
 
-Name is undecided. Read it from `src/config/brand.ts` (`PRODUCT_NAME`). Never hard-code it.
+Product name is StudyFlect. Read it from `src/config/brand.ts` (`PRODUCT_NAME`). Never hard-code it.
 
 ## 2. Non-negotiables
 
@@ -322,6 +322,6 @@ Do not work around these. Keep the affected feature flagged off.
 - Written rights for every question, passage, figure and the novel "Wounds to Wings".
 - The 2027 examination manual. Official sources also differ on the UTME end date (25 or 26 March 2027).
 - Legal review of privacy, minors, terms and refunds.
-- Product name, logo, domain and price.
+- Final logo and launch price.
 - Paystack merchant account, database region (benchmark from Nigerian networks).
 - Guinness application and issued guidelines.
