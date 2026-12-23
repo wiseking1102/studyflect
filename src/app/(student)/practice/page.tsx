@@ -75,80 +75,128 @@ export default async function PracticePage({
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {profile.subjects.map((subject) => {
-            const subjectTopics = topics.filter(
-              (topic) => topic.subjectId === subject.id,
-            );
+            const selected = activeSubject?.id === subject.id;
             return (
               <li key={subject.id}>
-                <div className="panel flex h-full flex-col p-5">
-                  <h3 className="text-[1.125rem] font-semibold text-ink">
-                    {subject.name}
-                  </h3>
-                  {subjectTopics.length > 0 ? (
-                    <ul className="mt-3 space-y-1.5">
-                      {subjectTopics.map((topic) => (
-                        <li key={topic.id}>
-                          <Link
-                            href={`/practice?subject=${subject.id}&topic=${topic.id}`}
-                            className="inline-flex min-h-10 items-center gap-1 text-[0.9375rem] text-primary hover:underline"
-                          >
-                            {topic.title}
-                            <ChevronRight aria-hidden="true" className="size-3.5" />
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-2 text-[0.875rem] text-ink-muted">
-                      Topics will appear as reviewed syllabus content is added.
-                    </p>
-                  )}
-                </div>
+                <Link
+                  href={`/practice?subject=${subject.id}&count=${count}`}
+                  aria-current={selected ? "true" : undefined}
+                  className={[
+                    "flex min-h-16 items-center justify-between rounded-[18px] px-5 py-3 text-[1.0625rem] font-medium transition-colors",
+                    selected
+                      ? "bg-primary text-white shadow-[var(--shadow-soft)]"
+                      : "bg-surface text-ink shadow-[var(--shadow-soft)] hover:bg-surface-muted",
+                  ].join(" ")}
+                >
+                  {subject.name}
+                  <span
+                    className={[
+                      "text-[0.8125rem] font-normal",
+                      selected ? "text-white/85" : "text-ink-muted",
+                    ].join(" ")}
+                  >
+                    {topics.filter((topic) => topic.subjectId === subject.id).length}{" "}
+                    topics
+                  </span>
+                </Link>
               </li>
             );
           })}
         </ul>
-      </section>
 
-      <section aria-labelledby="question-count">
-        <h2 id="question-count" className="text-[1.5rem] tracking-[-0.025em]">
-          Question count
-        </h2>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {COUNTS.map((value) => (
-            <Link
-              key={value}
-              href={countHref(value)}
-              aria-current={count === value ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center rounded-full border px-5 text-[0.9375rem] font-medium transition-colors ${
-                count === value
-                  ? "border-primary bg-primary text-white"
-                  : "border-line bg-surface text-ink hover:bg-surface-muted"
-              }`}
-            >
-              {value} questions
-            </Link>
-          ))}
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <span className="text-[0.9375rem] font-medium text-ink">
+            Questions per set
+          </span>
+          <div
+            role="group"
+            aria-label="Questions per set"
+            className="inline-flex rounded-full bg-surface p-1 shadow-[var(--shadow-soft)]"
+          >
+            {COUNTS.map((value) => (
+              <Link
+                key={value}
+                href={countHref(value)}
+                aria-current={value === count ? "true" : undefined}
+                className={[
+                  "numbers inline-flex min-h-9 items-center rounded-full px-4 text-sm font-medium transition-colors",
+                  value === count
+                    ? "bg-primary text-white"
+                    : "text-ink-muted hover:text-ink",
+                ].join(" ")}
+              >
+                {value}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-5">
+          <StartAttempt
+            mode="practice"
+            subjectId={activeSubject?.id}
+            count={count}
+            label={
+              activeSubject
+                ? `Practise ${activeSubject.name}`
+                : "Practise a mixed set"
+            }
+            size="lg"
+          />
         </div>
       </section>
 
       {activeSubject ? (
-        <section className="panel p-5">
-          <p className="text-[0.9375rem] font-semibold text-primary">
-            {activeSubject.name}
-          </p>
-          <p className="mt-2 text-ink-muted">
-            Start a set of {count} questions from this subject.
-          </p>
-          <div className="mt-4">
-            <StartAttempt
-              mode="practice"
-              subjectId={activeSubject.id}
-              topicId={params.topic}
-              count={count}
-              label={`Start ${count}-question practice`}
-            />
-          </div>
+        <section aria-labelledby="topics">
+          <h2 id="topics" className="text-[1.5rem] tracking-[-0.025em]">
+            {activeSubject.name} topics
+          </h2>
+          <ul className="mt-4 overflow-hidden rounded-[18px] bg-surface shadow-[var(--shadow-soft)]">
+            {topics
+              .filter((topic) => topic.subjectId === activeSubject.id)
+              .map((topic) => {
+                const selected = params.topic === topic.id;
+                return (
+                  <li
+                    key={topic.id}
+                    className={[
+                      "flex flex-wrap items-center justify-between gap-3 border-b border-black/[0.06] px-5 py-4 last:border-b-0",
+                      selected ? "bg-primary-tint" : "",
+                    ].join(" ")}
+                  >
+                    <div className="min-w-0">
+                      <p className="text-[1.0625rem] font-medium text-ink">
+                        {topic.title}
+                      </p>
+                      <p className="numbers text-[0.8125rem] text-ink-muted">
+                        {topic.correct} correct / {topic.wrong} wrong so far
+                      </p>
+                    </div>
+                    <StartAttempt
+                      mode="practice"
+                      subjectId={activeSubject.id}
+                      topicId={topic.id}
+                      count={count}
+                      label="Practise this topic"
+                      variant={selected ? "primary" : "secondary"}
+                    />
+                  </li>
+                );
+              })}
+          </ul>
+          {topics.filter((topic) => topic.subjectId === activeSubject.id).length ===
+          0 ? (
+            <p className="mt-3 text-sm text-ink-muted">
+              No topics are mapped to this subject yet.
+            </p>
+          ) : null}
+          <Link
+            href="#subjects"
+            className="mt-4 inline-flex min-h-11 items-center gap-1 text-[0.9375rem] font-medium text-primary hover:underline"
+          >
+            Choose another subject
+            <ChevronRight aria-hidden="true" className="size-4" />
+          </Link>
         </section>
       ) : null}
 
