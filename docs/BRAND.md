@@ -10,16 +10,22 @@
 
 Use the central brand constants for user-facing product names. Do not hard-code the product name in components.
 
-## Domain migration
+## Production domain
 
-The current production hostname is still `uniprep-tau.vercel.app`. It remains in the Vercel domain configuration, `NEXT_PUBLIC_SITE_URL`, and Supabase Auth redirect settings so existing links and authentication flows are not broken.
+- Primary domain: `https://studyflect.vercel.app` (added and verified on the Vercel project).
+- Vercel `NEXT_PUBLIC_SITE_URL`: updated for Production and Preview.
+- Existing legacy domains remain attached for compatibility: `uniprep-tau.vercel.app`, `uniprep-gold-dylan.vercel.app`, and `uniprep.dbmart.ng`.
 
-Do not replace these values with a guessed StudyFlect domain. Once the chosen StudyFlect domain is connected to Vercel:
+## Supabase Auth follow-up
 
-1. Set `NEXT_PUBLIC_SITE_URL` to the verified HTTPS domain in Vercel Production and Preview environments as appropriate.
-2. Add the new domain and required wildcard redirect to Supabase Authentication URL Configuration.
-3. Update `site_url` and `additional_redirect_urls` in `supabase/config.toml`, then deploy the Auth configuration.
-4. Verify sign-up confirmation, sign-in, recovery, Open Graph metadata, canonical URLs and sitemap.
-5. Keep the old hostname as a redirect or alias until traffic and saved links have migrated.
+The repository source `supabase/config.toml` now sets the StudyFlect site URL and includes the new redirect pattern while preserving legacy redirects and localhost. The connected Supabase Auth configuration endpoint currently returns Forbidden, so the live dashboard settings have not yet been confirmed or changed.
+
+Before relying on email confirmation, password recovery, or OAuth on the new domain:
+
+1. In Supabase Dashboard, open Authentication → URL Configuration for the existing project.
+2. Set Site URL to `https://studyflect.vercel.app`.
+3. Add `https://studyflect.vercel.app/**` to Redirect URLs. Keep the legacy URLs during migration.
+4. If applying config from the CLI, run `supabase config push` only after reviewing the diff and confirming the linked project is `frdzdwvwrxtqexegoetb`.
+5. Test sign-up confirmation, sign-in, and password recovery on the new domain.
 
 The Supabase project reference and API URL are infrastructure identifiers, not brand names. Keep the existing project and keys.
