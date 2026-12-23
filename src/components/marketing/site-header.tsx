@@ -3,6 +3,7 @@ import { PRODUCT_NAME } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/button";
 
 const links = [
+  { href: "/subjects", label: "Subjects" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/pricing", label: "Pricing" },
   { href: "/help", label: "Help" },
