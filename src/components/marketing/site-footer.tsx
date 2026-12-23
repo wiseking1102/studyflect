@@ -10,6 +10,7 @@ const groups = [
   {
     title: "Product",
     links: [
+      { href: "/subjects", label: "UTME subjects" },
       { href: "/how-it-works", label: "How it works" },
       { href: "/pricing", label: "Pricing" },
       { href: "/help", label: "Help" },
