@@ -115,7 +115,16 @@ export function ExamClient({
   }, []);
 
   const flush = useCallback(async () => {
-    if (flushingRef.current) return;
+    if (flushingRef.current) {
+      await new Promise<void>((resolve) => {
+        const waitForFlush = () => {
+          if (!flushingRef.current) resolve();
+          else setTimeout(waitForFlush, 20);
+        };
+        waitForFlush();
+      });
+      return flushRef.current();
+    }
     if (queueRef.current.length === 0) {
       updateSaveState();
       return;
@@ -285,6 +294,13 @@ export function ExamClient({
     setSubmitError(null);
     try {
       await flush();
+      if (queueRef.current.length > 0) {
+        setSubmitError(
+          "Some answers have not reached the server yet. Reconnect and wait until your answers are saved before submitting.",
+        );
+        setSubmitting(false);
+        return;
+      }
       const response = await fetch(`/api/attempts/${paper.attemptId}/submit`, {
         method: "POST",
       });
