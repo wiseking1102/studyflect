@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import { PRODUCT_NAME, SITE_DESCRIPTION } from "@/config/brand";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://uniprep-tau.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://studyflect.vercel.app";
 import "./globals.css";
 
 const inter = Inter({
