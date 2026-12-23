@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Working guide for coding agents on UniPrep. Keep this file under 100 lines.
+Working guide for coding agents on StudyFlect. Keep this file under 100 lines.
 
 ## Commands
 
@@ -39,7 +39,7 @@ Working guide for coding agents on UniPrep. Keep this file under 100 lines.
 - `supabase/`: `migrations/`, `seed.sql`, `tests/`.
 - `tests/`: `unit/`, `e2e/`.
 - `load/`: k6 scripts.
-- `docs/`: STARTUP, DECISIONS, SECURITY, CONTENT, RUNBOOK.
+- `docs/`: STARTUP, DECISIONS, SECURITY, CONTENT, RUNBOOK, BRAND.
 
 ## Key rules of the exam engine
 
@@ -52,10 +52,3 @@ Working guide for coding agents on UniPrep. Keep this file under 100 lines.
 
 Run the smallest check that covers it: `pnpm lint`, `pnpm typecheck`, `pnpm test`, then `pnpm build`.
 For schema changes, add or update `supabase/tests/rls.sql` and run it locally against a reset database.
-
-## Links
-
-- `docs/DECISIONS.md`: assumptions, owners and how to verify.
-- `docs/SECURITY.md`: threats, controls and open items.
-- `docs/CONTENT.md`: content rules and SAMPLE policy.
-- `docs/RUNBOOK.md`: deploy, database and recovery steps.

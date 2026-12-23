@@ -1,4 +1,4 @@
-export const PRODUCT_NAME = "UniPrep";
+export const PRODUCT_NAME = "StudyFlect";
 
 export const TAGLINE =
   "Practise like it is exam day. Learn from every mistake.";
@@ -11,7 +11,7 @@ export const SUPPORT_EMAIL = "support@example.com";
 export const INDEPENDENCE_NOTICE =
   `${PRODUCT_NAME} is an independent study tool. We are not affiliated with JAMB, and we do not register candidates for any examination.`;
 
-export const LEGAL_ENTITY = "UniPrep";
+export const LEGAL_ENTITY = "StudyFlect";
 
 /** Words shown next to every sample item until real content is licensed. */
 export const SAMPLE_LABEL = "SAMPLE";

@@ -1,4 +1,4 @@
-# UniPrep
+# StudyFlect
 
 A mobile-first practice platform for Nigerian UTME candidates: sit timed mocks, review every option, and get a next revision step.
 
@@ -30,4 +30,4 @@ See `docs/RUNBOOK.md` for database, seed and deploy steps. See `AGENTS.md` for a
 - `supabase`: migrations, seed, RLS tests.
 - `tests`: unit and end-to-end tests.
 - `load`: k6 scripts.
-- `docs`: STARTUP, DECISIONS, SECURITY, CONTENT, RUNBOOK.
+- `docs`: STARTUP, DECISIONS, SECURITY, CONTENT, RUNBOOK, BRAND.
