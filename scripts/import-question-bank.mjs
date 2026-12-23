@@ -86,6 +86,7 @@ const batch = await admin.from("content_import_batches").insert({
     subjectCode: subject.code,
     subjectName: subject.name,
     examYear: pack.examYear ?? null,
+    contentType,
     requestedCount: pack.questions.length,
     licenceType,
     sourceTitle,
@@ -116,6 +117,7 @@ try {
 
     const fingerprint = createHash("sha256").update(JSON.stringify({
       subjectCode: subject.code, examYear: pack.examYear ?? null,
+      contentType,
       stem: item.stem, options: item.options, correctOption: item.correctOption,
       explanation: item.explanation, revisionTask: item.revisionTask,
     })).digest("hex");
