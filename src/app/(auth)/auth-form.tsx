@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { useState, useActionState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
+import { PhoneAuth } from "./phone-auth";
 import type { AuthState } from "./actions";
 
 type Props = {
@@ -14,126 +15,42 @@ type Props = {
 };
 
 const copy = {
-  "sign-in": {
-    title: "Sign in",
-    submit: "Sign in",
-    password: "Password",
-    footer: (
-      <>
-        New here?{" "}
-        <Link href="/sign-up" className="text-primary hover:underline">
-          Create an account
-        </Link>
-      </>
-    ),
-  },
-  "sign-up": {
-    title: "Create your account",
-    submit: "Create account",
-    password: "Password (at least 8 characters)",
-    footer: (
-      <>
-        Already have an account?{" "}
-        <Link href="/sign-in" className="text-primary hover:underline">
-          Sign in
-        </Link>
-      </>
-    ),
-  },
-  recover: {
-    title: "Recover your account",
-    submit: "Send recovery link",
-    password: "",
-    footer: (
-      <Link href="/sign-in" className="text-primary hover:underline">
-        Back to sign in
-      </Link>
-    ),
-  },
+  "sign-in": { title: "Sign in", submit: "Sign in", password: "Password", footer: <>New here? <Link href="/sign-up" className="text-primary hover:underline">Create an account</Link></> },
+  "sign-up": { title: "Create your account", submit: "Create account", password: "Password (at least 8 characters)", footer: <>Already have an account? <Link href="/sign-in" className="text-primary hover:underline">Sign in</Link></> },
+  recover: { title: "Recover your account", submit: "Send recovery link", password: "", footer: <Link href="/sign-in" className="text-primary hover:underline">Back to sign in</Link> },
 } as const;
 
 export function AuthForm({ mode, action, next }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
+  const [method, setMethod] = useState<"email" | "phone">("email");
   const text = copy[mode];
-
   return (
     <div className="rounded-[24px] bg-surface p-7 shadow-[var(--shadow-soft)] sm:p-9">
-      <h1 className="text-[2rem] leading-[1.08] tracking-[-0.03em]">
-        {text.title}
-      </h1>
-      <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">
-        {mode === "sign-up"
-          ? "We ask for an email and a password. Nothing else."
-          : mode === "recover"
-            ? "Enter the email on your account. We send a link, never the password."
-            : "Use the email and password you signed up with."}
-      </p>
-
-      <form action={formAction} className="mt-6 space-y-4" noValidate>
-        {next ? <input type="hidden" name="next" value={next} /> : null}
-        <div>
-          <Label htmlFor="email" className="text-[0.9375rem]">
-            Email
-          </Label>
-          <Input
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            required
-            className="mt-1.5"
-          />
+      <h1 className="text-[2rem] leading-[1.08] tracking-[-0.03em]">{text.title}</h1>
+      <p className="mt-2 text-[0.9375rem] leading-relaxed text-ink-muted">{mode === "sign-up" ? "Create your account with your email address or mobile number." : mode === "recover" ? "Enter the email on your account. We send a link, never the password." : "Sign in with your email address or verified mobile number."}</p>
+      {mode !== "recover" ? (
+        <div className="mt-6 grid grid-cols-2 rounded-xl bg-page p-1" role="tablist" aria-label="Sign-in method">
+          <button type="button" role="tab" aria-selected={method === "email"} onClick={() => setMethod("email")} className={"min-h-10 rounded-lg text-sm font-medium transition-colors " + (method === "email" ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink")}>Email</button>
+          <button type="button" role="tab" aria-selected={method === "phone"} onClick={() => setMethod("phone")} className={"min-h-10 rounded-lg text-sm font-medium transition-colors " + (method === "phone" ? "bg-surface text-ink shadow-sm" : "text-ink-muted hover:text-ink")}>Phone number</button>
         </div>
-        {mode !== "recover" ? (
+      ) : null}
+      {method === "phone" && mode !== "recover" ? <div className="mt-6"><PhoneAuth mode={mode} next={next} /></div> : (
+        <form action={formAction} className="mt-6 space-y-4" noValidate>
+          {next ? <input type="hidden" name="next" value={next} /> : null}
           <div>
-            <Label htmlFor="password" className="text-[0.9375rem]">
-              {text.password}
-            </Label>
-            <Input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
-              minLength={8}
-              required
-              className="mt-1.5"
-            />
+            <Label htmlFor="email" className="text-[0.9375rem]">Email</Label>
+            <Input id="email" name="email" type="email" autoComplete="email" inputMode="email" required className="mt-1.5" />
           </div>
-        ) : null}
-
-        {state.error ? <FieldError>{state.error}</FieldError> : null}
-        {state.message ? (
-          <Notice tone="success">{state.message}</Notice>
-        ) : null}
-
-        <Button type="submit" size="lg" block disabled={pending} className="mt-2">
-          {pending ? "Working" : text.submit}
-        </Button>
-      </form>
-
+          {mode !== "recover" ? <div><Label htmlFor="password" className="text-[0.9375rem]">{text.password}</Label><Input id="password" name="password" type="password" autoComplete={mode === "sign-up" ? "new-password" : "current-password"} minLength={8} required className="mt-1.5" /></div> : null}
+          {state.error ? <FieldError>{state.error}</FieldError> : null}
+          {state.message ? <Notice tone="success">{state.message}</Notice> : null}
+          <Button type="submit" size="lg" block disabled={pending} className="mt-2">{pending ? "Working..." : text.submit}</Button>
+        </form>
+      )}
       <div className="mt-6 space-y-2.5 text-center text-[0.8125rem] text-ink-muted">
         <p>{text.footer}</p>
-        {mode === "sign-in" ? (
-          <p>
-            <Link href="/recover" className="text-primary hover:underline">
-              Forgot your password?
-            </Link>
-          </p>
-        ) : null}
-        {mode === "sign-up" ? (
-          <p className="leading-relaxed">
-            By creating an account you accept the{" "}
-            <Link href="/terms" className="text-primary hover:underline">
-              terms
-            </Link>{" "}
-            and the{" "}
-            <Link href="/privacy" className="text-primary hover:underline">
-              privacy notice
-            </Link>
-            . These are drafts until legal review finishes.
-          </p>
-        ) : null}
+        {mode === "sign-in" ? <p><Link href="/recover" className="text-primary hover:underline">Forgot your password?</Link></p> : null}
+        {mode === "sign-up" ? <p className="leading-relaxed">By creating an account you accept the <Link href="/terms" className="text-primary hover:underline">terms</Link> and the <Link href="/privacy" className="text-primary hover:underline">privacy notice</Link>. These are drafts until legal review finishes.</p> : null}
       </div>
     </div>
   );
