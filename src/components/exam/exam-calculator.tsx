@@ -18,11 +18,11 @@ function evaluate(input: string): number | null {
   };
   const term = (): number => {
     let value = factor();
-    while (tokens[index] === "*" || tokens[index] === "/" || tokens[index] === "%") {
+    while (tokens[index] === "*" || tokens[index] === "/") {
       const op = tokens[index++];
       const right = factor();
-      if ((op === "/" || op === "%") && right === 0) throw new Error("Division by zero");
-      value = op === "*" ? value * right : op === "/" ? value / right : value % right;
+      if (op === "/" && right === 0) throw new Error("Division by zero");
+      value = op === "*" ? value * right : value / right;
     }
     return value;
   };
@@ -34,8 +34,12 @@ function evaluate(input: string): number | null {
       if (tokens[index++] !== ")") throw new Error("Missing closing bracket");
       return value;
     }
-    const value = Number(token);
+    let value = Number(token);
     if (!Number.isFinite(value)) throw new Error("Invalid number");
+    while (tokens[index] === "%") {
+      index += 1;
+      value /= 100;
+    }
     return value;
   };
   try {
