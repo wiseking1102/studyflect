@@ -1,12 +1,105 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "release": "v1",
   "releaseUrl": "https://github.com/wiseking1102/studyflect/releases/tag/v1",
   "title": "First set of past questions uncopyrighted",
-  "releaseNotes": "These first set of past questions were prepared by StudyFlect team",
-  "sourceDeclaration": "Release owner describes these files as team-prepared and uncopyrighted.",
-  "importPolicy": "Extract each question with exact year and question number where present, verify answer keys and explanations, map to current IBASS syllabus, and retain rights evidence before review or publication.",
-  "importStatus": "pdf_assets_registered_extraction_and_answer_validation_pending",
+  "releaseNotes": "Release notes say the set was prepared by the StudyFlect team.",
+  "sourceAssessment": {
+    "status": "rights_review_required",
+    "finding": "PDF text extraction shows repeated MySchoolGist branding and references to myschoolgist.com / its JAMB CBT software on the supplied files.",
+    "decision": "Do not import or republish extracted historical questions from these PDFs until StudyFlect has written permission or a licence covering the underlying compilation and question text. The release description alone is not enough to establish those rights.",
+    "extraction": "Text extraction completed for all 11 PDFs. Year labels, answer-key presence and formatting vary; some PDFs have answer keys and others do not. Each item needs year/question-number verification and answer validation."
+  },
+  "assetFindings": [
+    {
+      "filename": "CHEMISTRY-JAMB-Past-Questions.pdf",
+      "subjectCode": "CHM",
+      "pages": 70,
+      "yearRange": "1983-2004",
+      "answerKeyPresent": false,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "COMMERCE-JAMB-Past-Questions.pdf",
+      "subjectCode": "COM",
+      "pages": 29,
+      "yearRange": "1994-2004",
+      "answerKeyPresent": false,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "CRK-JAMB-Past-Questions.pdf",
+      "subjectCode": "CRS",
+      "pages": 59,
+      "yearRange": "1983-2004",
+      "answerKeyPresent": true,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "Government-JAMB-Past-Questions-And-Answers.pdf",
+      "subjectCode": "GOV",
+      "pages": 210,
+      "yearRange": "mixed/needs validation",
+      "answerKeyPresent": true,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "JAMB-Biology-Past-Questions-and-Answers.pdf",
+      "subjectCode": "BIO",
+      "pages": 53,
+      "yearRange": "2010-2018",
+      "answerKeyPresent": true,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "JAMB-Economics-Past-Questions-and-Answers.pdf",
+      "subjectCode": "ECO",
+      "pages": 51,
+      "yearRange": "2010-2018 plus other years",
+      "answerKeyPresent": true,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "Literature-In-English-JAMB-Past-Questions-and-Answers.pdf",
+      "subjectCode": "LIT",
+      "pages": 66,
+      "yearRange": "2010-2018",
+      "answerKeyPresent": true,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "MATHEMATICS-JAMB-Past-Questions.pdf",
+      "subjectCode": "MTH",
+      "pages": 64,
+      "yearRange": "1983-2004",
+      "answerKeyPresent": false,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "Physics-JAMB-Past-Questions.pdf",
+      "subjectCode": "PHY",
+      "pages": 97,
+      "yearRange": "1983-2004",
+      "answerKeyPresent": false,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "Principles-of-Accounts-JAMB-Past-Questions.pdf",
+      "subjectCode": "POA",
+      "pages": 38,
+      "yearRange": "1994-2004",
+      "answerKeyPresent": false,
+      "rightsStatus": "hold_pending_permission"
+    },
+    {
+      "filename": "Use-of-English-JAMB-Past-Questions-And-Answers.pdf",
+      "subjectCode": "ENG",
+      "pages": 694,
+      "yearRange": "1978 onward / validate year labels",
+      "answerKeyPresent": true,
+      "rightsStatus": "hold_pending_permission"
+    }
+  ],
   "assets": [
     {
       "filename": "CHEMISTRY-JAMB-Past-Questions.pdf",
@@ -99,6 +192,7 @@
   ],
   "originalPracticeSet": {
     "set": "StudyFlect Original Practice Set 001",
+    "file": "content/original-practice-set-001.json",
     "questionKeys": [
       "sf-eng-01",
       "sf-eng-02",
@@ -111,7 +205,8 @@
       "sf-mth-01",
       "sf-mth-02"
     ],
-    "status": "draft",
+    "questionCount": 10,
+    "status": "draft_in_database",
     "subjects": [
       "ENG",
       "BIO",
