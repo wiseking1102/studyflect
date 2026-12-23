@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "release": "v1",
+  "releaseUrl": "https://github.com/wiseking1102/studyflect/releases/tag/v1",
+  "title": "First set of past questions uncopyrighted",
+  "releaseNotes": "These first set of past questions were prepared by StudyFlect team",
+  "sourceDeclaration": "Release owner describes these files as team-prepared and uncopyrighted.",
+  "importPolicy": "Extract each question with exact year and question number where present, verify answer keys and explanations, map to current IBASS syllabus, and retain rights evidence before review or publication.",
+  "importStatus": "pdf_assets_registered_extraction_and_answer_validation_pending",
+  "assets": [
+    {
+      "filename": "CHEMISTRY-JAMB-Past-Questions.pdf",
+      "subjectCode": "CHM",
+      "sizeBytes": 931901,
+      "sha256": "d70da60adbad7d2c2b972ea2e71d33d9f5f512869f416aa73cbc8594c205bc75",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/CHEMISTRY-JAMB-Past-Questions.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "COMMERCE-JAMB-Past-Questions.pdf",
+      "subjectCode": "COM",
+      "sizeBytes": 194314,
+      "sha256": "4db13784faf4108c33f0b5622167af1d521e9edff54ac09be70314e1453d8317",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/COMMERCE-JAMB-Past-Questions.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "CRK-JAMB-Past-Questions.pdf",
+      "subjectCode": "CRS",
+      "sizeBytes": 412155,
+      "sha256": "99d0d1bd960c1fe92e1c82e37ad2c500661ef0959698b4b92a51402462428bdb",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/CRK-JAMB-Past-Questions.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "Government-JAMB-Past-Questions-And-Answers.pdf",
+      "subjectCode": "GOV",
+      "sizeBytes": 1719098,
+      "sha256": "bed3547606cb6eae48563f53699f35bf432c0dcd4e69917c1d73d5b93bd6b319",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/Government-JAMB-Past-Questions-And-Answers.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "JAMB-Biology-Past-Questions-and-Answers.pdf",
+      "subjectCode": "BIO",
+      "sizeBytes": 792863,
+      "sha256": "d08709301b992ffe0cdabdfa1f74e106debf1486db3902efda5a936bf92d10c1",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/JAMB-Biology-Past-Questions-and-Answers.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "JAMB-Economics-Past-Questions-and-Answers.pdf",
+      "subjectCode": "ECO",
+      "sizeBytes": 752744,
+      "sha256": "8a099dffb12bac253bb7191a5ef9a0c5e6121c2529621579037950830d6f7829",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/JAMB-Economics-Past-Questions-and-Answers.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "Literature-In-English-JAMB-Past-Questions-and-Answers.pdf",
+      "subjectCode": "LIT",
+      "sizeBytes": 592995,
+      "sha256": "d5307b96170f8964d67172908818fa80c9960be312a611b849baffc5c85168cd",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/Literature-In-English-JAMB-Past-Questions-and-Answers.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "MATHEMATICS-JAMB-Past-Questions.pdf",
+      "subjectCode": "MTH",
+      "sizeBytes": 710839,
+      "sha256": "dfc7168d207757e9db0b59b378aa16aa0f1449c501d6af3bf040abb37af95264",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/MATHEMATICS-JAMB-Past-Questions.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "Physics-JAMB-Past-Questions.pdf",
+      "subjectCode": "PHY",
+      "sizeBytes": 1199985,
+      "sha256": "10397b7eababca6e52d98f21e6c3c0e24f65a2ff5150021b495d87961d4b1121",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/Physics-JAMB-Past-Questions.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "Principles-of-Accounts-JAMB-Past-Questions.pdf",
+      "subjectCode": "POA",
+      "sizeBytes": 259581,
+      "sha256": "401493b71f09e136503faa73aadd1b8f79d2f9c53d5d02dd9ac39a36a526d824",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/Principles-of-Accounts-JAMB-Past-Questions.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "filename": "Use-of-English-JAMB-Past-Questions-And-Answers.pdf",
+      "subjectCode": "ENG",
+      "sizeBytes": 11174278,
+      "sha256": "871791e8dd35f01967625d1d8cf2d7dc95ee3e5ca8c2d9b4f990928c292232ce",
+      "downloadUrl": "https://github.com/wiseking1102/studyflect/releases/download/v1/Use-of-English-JAMB-Past-Questions-And-Answers.pdf",
+      "contentType": "application/pdf"
+    }
+  ],
+  "originalPracticeSet": {
+    "set": "StudyFlect Original Practice Set 001",
+    "questionKeys": [
+      "sf-eng-01",
+      "sf-eng-02",
+      "sf-bio-01",
+      "sf-bio-02",
+      "sf-chm-01",
+      "sf-chm-02",
+      "sf-phy-01",
+      "sf-phy-02",
+      "sf-mth-01",
+      "sf-mth-02"
+    ],
+    "status": "draft",
+    "subjects": [
+      "ENG",
+      "BIO",
+      "CHM",
+      "PHY",
+      "MTH"
+    ]
+  }
+}
