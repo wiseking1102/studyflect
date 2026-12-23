@@ -58,15 +58,15 @@ export function QuestionMap({
 
       <dl className="mt-4 space-y-2 text-[0.8125rem] text-ink-muted">
         <div className="flex items-center gap-2">
-          <span className="inline-block size-4 rounded-[4px] border-2 border-primary bg-surface" />
+          <span className="inline-block size-4 rounded-[4px] border-2 border-[#0b5da8] bg-[#0b5da8]" />
           <dt>Current question</dt>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-block size-4 rounded-[4px] bg-primary" />
+          <span className="inline-block size-4 rounded-[4px] bg-[#07834b]" />
           <dt>Answered</dt>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-block size-4 rounded-[4px] border border-border-strong bg-surface" />
+          <span className="inline-block size-4 rounded-[4px] border border-[#c62828] bg-[#d93636]" />
           <dt>Unanswered</dt>
         </div>
         <div className="flex items-center gap-2">

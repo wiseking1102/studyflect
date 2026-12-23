@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Flag } from "lucide-react";
+import { ExamCalculator } from "@/components/exam/exam-calculator";
 import type { OptionKey, Paper } from "@/lib/exam/types";
 import {
   allQueuedAnswers,
@@ -447,8 +448,8 @@ export function ExamClient({
 
   return (
     <div className="flex min-h-dvh flex-col bg-page md:h-dvh md:overflow-hidden">
-      <div className="frosted-light border-b border-black/[0.06]">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+      <div className="sticky top-0 z-30 border-b border-[#064477] bg-[#07834b] shadow-md">
+        <div className="mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5">
           <div className="min-w-0 flex-1">
             <Tabs
               label="Subjects"
@@ -465,17 +466,17 @@ export function ExamClient({
               }}
             />
           </div>
-          <div className="flex items-center gap-4 pb-1">
-            <p aria-live="off" className="text-[0.8125rem] text-ink-muted">
+          <div className="flex items-center gap-3 pb-1">\n            <ExamCalculator />
+            <p aria-live="off" className="text-[0.8125rem] font-medium text-white/90">
               <span className="sr-only">Save status: </span>
               {saveLabel}
             </p>
             {isPractice ? (
-              <p className="rounded-full bg-primary-tint px-3 py-1 text-[0.8125rem] font-semibold text-primary">
+              <p className="rounded-md bg-[#0b5da8] px-3 py-1 text-[0.8125rem] font-semibold text-white">
                 Practice mode
               </p>
             ) : (
-              <p className="numbers rounded-full bg-inverse-surface px-3.5 py-1 text-[0.9375rem] font-semibold text-inverse-ink">
+              <p className="numbers rounded-md border border-white/30 bg-[#063b70] px-3.5 py-1 text-[0.9375rem] font-bold text-white">
                 <span className="sr-only">Time left: </span>
                 {formatClock(remaining)}
               </p>
@@ -484,10 +485,10 @@ export function ExamClient({
         </div>
       </div>
 
-      <div className="mx-auto flex w-full max-w-6xl flex-1 gap-8 px-4 py-5 pb-28 md:overflow-hidden md:pb-5">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-5 bg-[#eaf0f5] px-4 py-5 pb-28 md:overflow-hidden md:pb-5">
         <main className="min-w-0 flex-1 md:overflow-y-auto md:pr-2">
           {current ? (
-            <article className="rounded-[24px] bg-surface p-5 shadow-[var(--shadow-soft)] sm:p-7">
+            <article className="rounded-lg border border-[#c8d5e2] bg-white p-5 shadow-sm sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="numbers text-sm text-ink-muted">
                   Question {current.position} of {questions.length}
@@ -630,7 +631,7 @@ export function ExamClient({
           )}
         </main>
 
-        <aside className="hidden w-64 shrink-0 rounded-[24px] bg-surface p-5 shadow-[var(--shadow-soft)] md:block md:overflow-y-auto">
+        <aside className="hidden w-72 shrink-0 rounded-lg border border-[#c8d5e2] bg-white p-5 shadow-sm md:block md:overflow-y-auto">
           <h2 className="text-[0.9375rem] font-semibold text-ink">Question map</h2>
           <div className="mt-3">
             <QuestionMap
@@ -663,7 +664,7 @@ export function ExamClient({
         {announcement}
       </p>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#c8d5e2] bg-white md:hidden">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <Button
             variant="secondary"
@@ -717,7 +718,7 @@ export function ExamClient({
             if (event.target === event.currentTarget) setMapOpen(false);
           }}
         >
-          <div className="max-h-[80dvh] w-full overflow-y-auto rounded-t-[12px] border-t border-border bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="max-h-[80dvh] w-full overflow-y-auto rounded-t-lg border-t border-[#c8d5e2] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold text-ink">Question map</h2>
               <Button variant="secondary" onClick={() => setMapOpen(false)}>
