@@ -3,9 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@10.30.0",
-  "engines": {
-    "node": ">=24"
-  },
+  "engines": { "node": ">=24" },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,7 +13,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check:emoji": "node scripts/check-emoji.mjs"
+    "check:emoji": "node scripts/check-emoji.mjs",
+    "content:import": "node scripts/import-question-bank.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
