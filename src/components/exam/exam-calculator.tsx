@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Calculator as CalculatorIcon, Delete, X } from "lucide-react";
 
 function evaluate(input: string): number | null {
-  const tokens = input.match(/(?:\\d+\\.?\\d*|\\.\\d+|[+\\-*/()%])/g);
-  if (!tokens || tokens.join("") !== input.replace(/\\s/g, "")) return null;
+  const tokens = input.match(/(?:\d+\.?\d*|\.\d+|[+\-*/()%])/g);
+  if (!tokens || tokens.join("") !== input.replace(/\s/g, "")) return null;
   let index = 0;
   const expression = (): number => {
     let value = term();
