@@ -38,10 +38,10 @@ export function PhoneAuth({ mode, next }: Props) {
       const supabase = createClient();
       const { error: sendError } = await supabase.auth.signInWithOtp({
         phone: normalized,
-        options: { shouldCreateUser: mode === 'sign-up' },
+        options: { shouldCreateUser: mode === "sign-up" },
       });
       if (sendError) {
-        setError(sendError.message.toLowerCase().includes('sms')
+        setError(sendError.message.toLowerCase().includes("sms")
           ? "We could not send an SMS. Phone verification may not be enabled yet. Please try email sign-in or contact support."
           : "We could not send your verification code. Check the number and try again.");
         return;
@@ -100,7 +100,7 @@ export function PhoneAuth({ mode, next }: Props) {
           <div>
             <Label htmlFor="otp">6-digit verification code</Label>
             <Input id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="123456" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\D/g, "").slice(0, 6))} required className="mt-1.5 tracking-[0.3em]" />
-            <FieldHint>Sent to {verifiedPhone}. Check your SMS inbox.</FieldHint>
+            <FieldHint>{"Sent to " + verifiedPhone + ". Check your SMS inbox."}</FieldHint>
           </div>
           {error ? <FieldError>{error}</FieldError> : null}
           {message ? <Notice tone="success">{message}</Notice> : null}
