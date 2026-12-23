@@ -39,9 +39,9 @@ export function QuestionMap({
               className={[
                 "numbers relative flex min-h-11 items-center justify-center rounded-[12px] border text-sm font-medium transition-colors",
                 answered
-                  ? "border-primary bg-primary text-white"
-                  : "border-border bg-surface-muted text-ink hover:border-border-strong",
-                isCurrent ? "outline outline-2 outline-offset-2 outline-primary" : "",
+                  ? "border-[#07834b] bg-[#07834b] text-white"
+                  : "border-[#d93636] bg-[#d93636] text-white hover:bg-[#b92323]",
+                isCurrent ? "border-[#0b5da8] bg-[#0b5da8] text-white outline outline-2 outline-offset-2 outline-[#0b5da8]" : "",
               ].join(" ")}
             >
               {question.position}
