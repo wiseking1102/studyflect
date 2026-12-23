@@ -301,10 +301,27 @@ export async function submitAttempt(
   }
 
   const { items: details } = await loadItemDetails(attemptId);
-  const { data: responseData } = await admin
+
+  // Never score a partial paper. Missing keys or malformed content must not
+  // silently shrink the denominator and inflate a candidate's result.
+  if (details.length !== attempt.question_count) {
+    await admin.from("attempts").update({ status: "active" })
+      .eq("id", attemptId).eq("user_id", userId).eq("status", "submitting");
+    return {
+      ok: false,
+      error: "This paper is missing verified answer data. No score was recorded. Please contact support.",
+    };
+  }
+
+  const { data: responseData, error: responseError } = await admin
     .from("attempt_responses")
     .select("question_id, selected_option")
     .eq("attempt_id", attemptId);
+  if (responseError) {
+    await admin.from("attempts").update({ status: "active" })
+      .eq("id", attemptId).eq("user_id", userId).eq("status", "submitting");
+    return { ok: false, error: "We could not verify your saved answers. Please try submitting again." };
+  }
   const responses = (responseData ?? []) as {
     question_id: string;
     selected_option: OptionKey | null;
@@ -333,7 +350,7 @@ export async function submitAttempt(
     Math.round((endAt.getTime() - startedAt.getTime()) / 1000),
   );
 
-  await admin.from("attempt_results").upsert({
+  const { error: resultWriteError } = await admin.from("attempt_results").upsert({
     attempt_id: attemptId,
     user_id: userId,
     correct: summary.correct,
@@ -344,6 +361,11 @@ export async function submitAttempt(
     per_subject: summary.perSubject,
     computed_at: now.toISOString(),
   });
+  if (resultWriteError) {
+    await admin.from("attempts").update({ status: "active" })
+      .eq("id", attemptId).eq("user_id", userId).eq("status", "submitting");
+    return { ok: false, error: "We could not save your result. Your attempt is still available to submit again." };
+  }
 
   // Mark each response correct or wrong.
   const detailById = new Map(details.map((detail) => [detail.questionId, detail]));
@@ -417,11 +439,15 @@ export async function submitAttempt(
   }
 
   const finalStatus = reason === "expired" ? "expired" : "submitted";
-  await admin
+  const { error: finaliseError } = await admin
     .from("attempts")
     .update({ status: finalStatus, submitted_at: now.toISOString() })
     .eq("id", attemptId)
     .eq("user_id", userId);
+  if (finaliseError) {
+    // A persisted result makes retry safe: the next request returns that result.
+    return { ok: false, error: "Your score was saved, but the attempt status could not be finalised. Please retry or contact support." };
+  }
 
   await admin.from("attempt_events").insert({
     attempt_id: attemptId,
