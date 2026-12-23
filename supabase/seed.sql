@@ -17,7 +17,7 @@ insert into public.syllabus_versions (id, board_id, cycle_year, label, effective
    2027, 'SAMPLE syllabus map', '2027-03-01', true);
 
 insert into public.subject_catalogue (id, code, name, sort_order) values
-  ('a0000000-0000-4000-8000-000000000301', 'ENG', 'English', 1),
+  ('a0000000-0000-4000-8000-000000000301', 'ENG', 'Use of English', 1),
   ('a0000000-0000-4000-8000-000000000302', 'MTH', 'Mathematics', 2),
   ('a0000000-0000-4000-8000-000000000303', 'PHY', 'Physics', 3),
   ('a0000000-0000-4000-8000-000000000304', 'CHM', 'Chemistry', 4),
