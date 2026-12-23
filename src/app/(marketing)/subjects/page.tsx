@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BookOpenCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { PRODUCT_NAME } from "@/config/brand";
+import { SubjectExplorer } from "@/components/marketing/subject-explorer";
 import subjectManifest from "../../../../content/utme-subjects.json";
 
 export const metadata: Metadata = {
@@ -66,34 +67,7 @@ export default function SubjectsPage() {
           </p>
         </div>
 
-        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {subjects.map((subject) => (
-            <li
-              key={subject.code}
-              className="rounded-[18px] border border-border bg-surface p-5 shadow-[var(--shadow-soft)]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="numbers text-[0.75rem] font-semibold tracking-[0.08em] text-ink-muted">
-                    {subject.code}
-                  </p>
-                  <h3 className="mt-1 text-[1.0625rem] font-semibold text-ink">
-                    {subject.name}
-                  </h3>
-                </div>
-                {subject.compulsory ? (
-                  <span className="rounded-full bg-primary-tint px-2.5 py-1 text-[0.6875rem] font-semibold text-primary">
-                    Compulsory
-                  </span>
-                ) : null}
-              </div>
-              <div className="mt-5 flex items-center gap-2 text-[0.8125rem] text-ink-muted">
-                <BookOpenCheck aria-hidden="true" className="size-4" />
-                Syllabus reference: JAMB IBASS
-              </div>
-            </li>
-          ))}
-        </ul>
+        <SubjectExplorer subjects={subjects} />
 
         <div className="mt-10 rounded-[20px] border border-border bg-surface-muted p-5 sm:p-7">
           <h2 className="text-[1.25rem] font-semibold tracking-[-0.02em]">

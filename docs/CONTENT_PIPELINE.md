@@ -20,6 +20,7 @@ The importer at `scripts/import-question-bank.mjs` accepts one JSON pack with:
 - a subject code and optional exam year;
 - source title, publisher and URL;
 - a rights type (`original`, `licensed`, `public_domain`, or `permission`) and a written evidence note;
+- for `past_question`, the exact source URL, verified year, question number, rights holder and permission/licence evidence;
 - four uniquely labelled A–D options, the correct option, a reason for every option, a worked explanation and a revision task.
 
 It stores the source and rights evidence, records an import batch, fingerprints content to avoid duplicate imports, and creates questions in **draft** status. It never publishes automatically. A human subject reviewer must check factual accuracy, ambiguity, syllabus mapping, option quality, key correctness and permission evidence before approval/publishing.
@@ -92,3 +93,10 @@ Never put the service-role key in a `NEXT_PUBLIC_*` variable, a browser bundle, 
 ## Legal and trust
 
 StudyFlect is independent and is not JAMB-owned, JAMB-approved or a registration channel. The availability of a PDF or a question on a public website does not grant permission to republish it. Obtain written permission for commercial reuse and keep a rights record per question version. Have Nigerian copyright and data-protection counsel review the release process, especially because candidates may be minors.
+
+
+## Content type and rights enforcement
+
+The importer now distinguishes `original_practice`, `past_question`, and `licensed_practice`. Original practice must be declared with `rights.licenceType: "original"`. A `past_question` pack must include a verified exam year, exact source URL, rights holder, question number for every item, and a non-original rights basis (`licensed`, `public_domain`, or `permission`). A historical paper cannot be imported under an `original` rights claim. These checks prevent accidental mislabelling; they do not replace legal review or independent verification.
+
+The provenance migration is `0008_utme_subject_catalogue_and_content_imports.sql`. Migration `0007_complete_utme_subject_catalogue.sql` is the sole migration version 0007. Keep migration version numbers unique because Supabase tracks migrations by version, not by the full filename.

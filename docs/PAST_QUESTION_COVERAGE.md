@@ -4,7 +4,7 @@ Last reviewed: 23 December 2026
 
 ## Subject catalogue
 
-StudyFlect supports the 23 subject choices exposed by JAMB's IBASS subject selector: Use of English, Agriculture, Arabic, Art, Biology, Chemistry, Christian Religious Studies, Commerce, Economics, French, Geography, Government, Hausa, History, Home Economics, Igbo, Islamic Religious Studies, Literature in English, Mathematics, Music, Physics, Principles of Accounts, and Yoruba.
+StudyFlect supports the 25 subject entries exposed by JAMB's IBASS subject selector: Use of English, Agriculture, Arabic, Art, Biology, Chemistry, Christian Religious Studies, Commerce, Economics, French, Geography, Government, Hausa, History, Home Economics, Igbo, Islamic Religious Studies, Literature in English, Mathematics, Music, Physics, Principles of Accounts, and Yoruba.
 
 Use of English is compulsory in the UTME. Candidates choose three other subjects according to the course and institution requirements. Always send candidates to the official IBASS eligibility checker to verify their combination.
 
@@ -17,7 +17,7 @@ Official references:
 
 The original database seed contains 16 original fictional SAMPLE questions across five subjects (Use of English, Mathematics, Physics, Chemistry and Biology). They are not historical JAMB questions.
 
-The new subject-catalogue migration adds all 23 selectable subjects. It does not manufacture historical coverage. No 2019–2026 paper should be labelled available until the exact paper, year, subject, source, answer key, rights basis and review status have been recorded and checked.
+The new subject-catalogue migration adds 25 working subject entries. It does not manufacture historical coverage. No 2019–2026 paper should be labelled available until the exact paper, year, subject, source, answer key, rights basis and review status have been recorded and checked.
 
 | Year | Status |
 |---|---|
@@ -49,7 +49,7 @@ Use JSON with a top-level `questions` array. See `scripts/validate-question-bank
 
 Each item must include:
 - `id`: stable unique import identifier.
-- `subjectCode`: one of the 23 catalogue codes.
+- `subjectCode`: one of the 25 catalogue entries.
 - `type`: `original` or `past_question`.
 - `year`: required for `past_question`; omit for original items.
 - `stem`, `options` (A–D), `correctOption`, `explanation`, `revisionTask`.
@@ -74,3 +74,16 @@ Do not present a 16-question sample paper as a full JAMB mock. Do not calculate 
 - Every question has an answer key, explanation, topic mapping, provenance and rights record.
 - Question reports can quickly suspend disputed or incorrect content.
 - A sample/demo item is visibly labelled SAMPLE in every student-facing surface.
+
+
+## Findings from the December 2026 source sweep
+
+A focused web search and page scrape checked the official IBASS e-Syllabus portal and two pages advertising downloadable JAMB past-question collections:
+
+- **JAMB IBASS e-Syllabus** (https://ibass.jamb.gov.ng/e-syllabus): verified official syllabus reference. It is useful for subject/topic alignment; it is not a licence to reproduce examination questions.
+- **LASU-INFO JAMB download page** (https://www.lasu-info.com/2018/02/jamb-questions-answers-download.html): advertises downloadable question collections. The page scrape did not surface a Creative Commons/public-domain grant or commercial republication permission. Treat as a lead for rights-holder investigation only; do not ingest its question text or files.
+- **Scribd document** (https://www.scribd.com/document/693800024/Jamb-Past-Questions-and-Answers-FREE-CP): a user-uploaded document listing. The page is access-controlled for downloading and does not establish ownership or a reuse licence. Excluded from ingestion.
+
+No scraped candidate in this sweep met the standard for a verified, openly licensed 2019–2026 JAMB paper. This is a finding about the sources checked, not proof that no such licence could exist elsewhere. The search did not produce any verified historical question set eligible for import, so every 2019–2026 subject/year status remains pending. No third-party question text was copied into StudyFlect.
+
+A source may be added to the production bank only after recording the rights-holder, the exact licence or written permission, its commercial/digital redistribution scope, the source URL, the original exam year and paper identity, and a verified answer key. A free-download label, search result, or public URL is not sufficient.

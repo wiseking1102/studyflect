@@ -43,8 +43,23 @@ const sourceUrl = pack.source.url ? required(pack.source.url, "source.url") : nu
 const publisher = required(pack.source.publisher, "source.publisher");
 const licenceType = pack.rights?.licenceType;
 const rightsEvidence = required(pack.rights?.evidence, "rights.evidence");
+const contentType = pack.contentType ?? "original_practice";
+const allowedContentTypes = new Set(["original_practice", "past_question", "licensed_practice"]);
+if (!allowedContentTypes.has(contentType)) throw new Error("contentType must be original_practice, past_question or licensed_practice.");
 if (!allowedLicences.has(licenceType)) throw new Error("rights.licenceType must be original, licensed, public_domain or permission.");
 if (rightsEvidence.length < 20) throw new Error("rights.evidence must explain the authorship, permission or public-domain basis.");
+if (contentType === "original_practice" && licenceType !== "original") {
+  throw new Error("Original practice must use rights.licenceType=original.");
+}
+if (contentType === "past_question") {
+  if (!Number.isInteger(pack.examYear) || pack.examYear < 2010 || pack.examYear > 2100) throw new Error("Past questions require a verified examYear.");
+  if (!sourceUrl) throw new Error("Past questions require the exact source URL.");
+  if (licenceType === "original") throw new Error("A historical JAMB paper cannot be imported as original content.");
+  required(pack.rights?.holder, "rights.holder");
+  if (!pack.questions.every((item) => item.questionNumber != null && String(item.questionNumber).trim())) {
+    throw new Error("Every past question requires its verified source questionNumber.");
+  }
+}
 if (pack.examYear != null && (!Number.isInteger(pack.examYear) || pack.examYear < 2010 || pack.examYear > 2100)) {
   throw new Error("examYear must be a valid four-digit year.");
 }
@@ -134,7 +149,7 @@ try {
       question_id: question.id, version_number: versionNumber,
       stem: item.stem, difficulty: item.difficulty ?? 3,
       explanation: item.explanation, revision_task: item.revisionTask,
-      is_sample: false, exam_year: pack.examYear ?? null,
+      is_sample: false, content_type: contentType, exam_year: pack.examYear ?? null,
       source_question_number: item.questionNumber ?? null,
       source_section: item.section ?? null, import_fingerprint: fingerprint,
     }).select("id").single();
@@ -157,6 +172,8 @@ try {
     const rights = await admin.from("rights_records").insert({
       version_id: version.data.id, source_id: source.id,
       licence_type: licenceType, evidence: rightsEvidence,
+      rights_holder: pack.rights?.holder ?? null,
+      licence_url: pack.rights?.licenseUrl ?? null,
     });
     fail(rights.error, "Create rights record");
     const current = await admin.from("questions").update({

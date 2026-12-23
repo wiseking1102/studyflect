@@ -1,4 +1,5 @@
--- 0007 UTME subject catalogue and provenance-aware question imports.
+-- 0008 UTME subject catalogue and provenance-aware question imports.
+-- 0007_complete_utme_subject_catalogue.sql owns migration version 0007.
 -- Additive only: preserves existing questions, attempts, users and subject IDs.
 
 alter table public.questions
@@ -93,3 +94,13 @@ begin
     );
   end if;
 end $$;
+
+
+-- Explicitly distinguish authentic historical questions from original practice.
+alter table public.question_versions
+  add column if not exists content_type text not null default 'original_practice'
+    check (content_type in ('original_practice', 'past_question', 'licensed_practice'));
+
+alter table public.rights_records
+  add column if not exists rights_holder text,
+  add column if not exists licence_url text;
