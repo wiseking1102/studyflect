@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "title": "StudyFlect Original Practice Set 001",
+  "contentType": "original_practice",
+  "authorship": "StudyFlect Content Team",
+  "rights": {
+    "status": "original",
+    "evidence": "New questions authored for StudyFlect practice. They are not copied from the v1 historical-question PDFs."
+  },
+  "reviewStatus": "draft",
+  "questions": [
+    {
+      "key": "sf-eng-01",
+      "subject": "Use of English",
+      "code": "ENG",
+      "stem": "Choose the option nearest in meaning to 'meticulous'.",
+      "options": {
+        "A": "Careless",
+        "B": "Thorough",
+        "C": "Hasty",
+        "D": "Doubtful"
+      },
+      "answer": "B",
+      "explanation": "Meticulous means very careful and attentive to detail.",
+      "revision": "Revise synonyms for precision."
+    },
+    {
+      "key": "sf-eng-02",
+      "subject": "Use of English",
+      "code": "ENG",
+      "stem": "Neither the principal nor the teachers _____ willing to postpone the examination.",
+      "options": {
+        "A": "is",
+        "B": "was",
+        "C": "are",
+        "D": "has"
+      },
+      "answer": "C",
+      "explanation": "With neither...nor, the verb agrees with the nearer plural subject, teachers.",
+      "revision": "Practise subject-verb agreement with neither...nor."
+    },
+    {
+      "key": "sf-bio-01",
+      "subject": "Biology",
+      "code": "BIO",
+      "stem": "Which organelle modifies, sorts and packages proteins for secretion?",
+      "options": {
+        "A": "Lysosome",
+        "B": "Golgi apparatus",
+        "C": "Ribosome",
+        "D": "Nucleolus"
+      },
+      "answer": "B",
+      "explanation": "The Golgi apparatus modifies, sorts and packages proteins into vesicles.",
+      "revision": "Revise cell organelle functions."
+    },
+    {
+      "key": "sf-bio-02",
+      "subject": "Biology",
+      "code": "BIO",
+      "stem": "In Tt × Tt, what proportion of offspring is expected to be tt?",
+      "options": {
+        "A": "1/4",
+        "B": "1/2",
+        "C": "3/4",
+        "D": "All"
+      },
+      "answer": "A",
+      "explanation": "The genotypic ratio is 1 TT : 2 Tt : 1 tt.",
+      "revision": "Draw a Punnett square for Tt × Tt."
+    },
+    {
+      "key": "sf-chm-01",
+      "subject": "Chemistry",
+      "code": "CHM",
+      "stem": "How many moles are in 0.50 dm³ of a 2.0 mol dm⁻³ solution?",
+      "options": {
+        "A": "0.25",
+        "B": "1.0",
+        "C": "2.5",
+        "D": "4.0"
+      },
+      "answer": "B",
+      "explanation": "n = C × V = 2.0 × 0.50 = 1.0 mol.",
+      "revision": "Practise n = C × V."
+    },
+    {
+      "key": "sf-chm-02",
+      "subject": "Chemistry",
+      "code": "CHM",
+      "stem": "A bond formed by sharing an electron pair between atoms is:",
+      "options": {
+        "A": "Ionic",
+        "B": "Metallic",
+        "C": "Covalent",
+        "D": "Hydrogen"
+      },
+      "answer": "C",
+      "explanation": "A covalent bond involves shared electron pairs.",
+      "revision": "Compare ionic, covalent and metallic bonding."
+    },
+    {
+      "key": "sf-phy-01",
+      "subject": "Physics",
+      "code": "PHY",
+      "stem": "Velocity changes uniformly from 5 m s⁻¹ to 25 m s⁻¹ in 4 s. Find acceleration.",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7.5"
+      },
+      "answer": "B",
+      "explanation": "a = (v − u)/t = (25 − 5)/4 = 5 m s⁻².",
+      "revision": "Practise acceleration calculations."
+    },
+    {
+      "key": "sf-phy-02",
+      "subject": "Physics",
+      "code": "PHY",
+      "stem": "Which instrument measures electric current?",
+      "options": {
+        "A": "Voltmeter",
+        "B": "Ammeter",
+        "C": "Barometer",
+        "D": "Hydrometer"
+      },
+      "answer": "B",
+      "explanation": "An ammeter measures current and is connected in series.",
+      "revision": "Review circuit measuring instruments."
+    },
+    {
+      "key": "sf-mth-01",
+      "subject": "Mathematics",
+      "code": "MTH",
+      "stem": "Solve 3x − 7 = 11.",
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "answer": "C",
+      "explanation": "3x = 18, so x = 6.",
+      "revision": "Practise linear equations."
+    },
+    {
+      "key": "sf-mth-02",
+      "subject": "Mathematics",
+      "code": "MTH",
+      "stem": "A bag has 3 red and 2 blue balls. What is the probability of selecting blue?",
+      "options": {
+        "A": "2/3",
+        "B": "3/5",
+        "C": "2/5",
+        "D": "1/5"
+      },
+      "answer": "C",
+      "explanation": "There are 2 favourable outcomes among 5 equally likely outcomes.",
+      "revision": "Revise basic probability."
+    }
+  ]
+}
