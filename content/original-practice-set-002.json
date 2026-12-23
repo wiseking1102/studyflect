@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 1,
+  "title": "StudyFlect Original Practice Set 002",
+  "contentType": "original_practice",
+  "authorship": "StudyFlect Content Team",
+  "syllabusReference": {
+    "title": "JAMB IBASS e-Syllabus",
+    "url": "https://ibass.jamb.gov.ng/e-syllabus",
+    "accessed": "2026-12-23",
+    "note": "Topics are mapped to broad subject areas in the official syllabus. This starter pack is not a claim of complete syllabus coverage."
+  },
+  "rights": {
+    "licenceType": "original",
+    "evidence": "Original StudyFlect-authored practice questions written for this platform using broad topics from the official JAMB IBASS syllabus. No historical JAMB questions or third-party question bank text has been copied."
+  },
+  "questions": [
+    {
+      "externalKey": "sf-agr-01",
+      "subjectCode": "AGR",
+      "subject": "Agricultural Science",
+      "topicCode": "SOIL_FERTILITY",
+      "topic": "Soil fertility and nutrient management",
+      "difficulty": 2,
+      "stem": "Which group of microorganisms is commonly associated with nitrogen fixation in the root nodules of legumes?",
+      "correctOption": "B",
+      "explanation": "Rhizobium bacteria live symbiotically in the root nodules of many legumes and convert atmospheric nitrogen into forms the plant can use.",
+      "revisionTask": "Revise biological nitrogen fixation and the role of legumes in soil fertility.",
+      "options": [
+        [
+          "A",
+          "Yeast",
+          "Yeast is a fungus used in fermentation, not the usual nitrogen-fixing root-nodule symbiont."
+        ],
+        [
+          "B",
+          "Rhizobium",
+          "Correct. Rhizobium forms nitrogen-fixing associations in legume root nodules."
+        ],
+        [
+          "C",
+          "Plasmodium",
+          "Plasmodium is a parasitic protozoan and is not a soil nitrogen-fixing bacterium."
+        ],
+        [
+          "D",
+          "Lactobacillus",
+          "Lactobacillus is associated with lactic-acid fermentation, not legume root nodules."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-arb-01",
+      "subjectCode": "ARB",
+      "subject": "Arabic",
+      "topicCode": "ARABIC_VOCABULARY",
+      "topic": "Arabic vocabulary and meaning",
+      "difficulty": 2,
+      "stem": "What is the meaning of the Arabic expression «كتابان» (kitābān)?",
+      "correctOption": "C",
+      "explanation": "«كتاب» means book, and the ending «ـان» marks the dual form in this context, meaning two books.",
+      "revisionTask": "Revise Arabic singular, dual and plural noun forms.",
+      "options": [
+        [
+          "A",
+          "One book",
+          "The singular form is «كتاب»."
+        ],
+        [
+          "B",
+          "Three books",
+          "The dual form indicates two, not three."
+        ],
+        [
+          "C",
+          "Two books",
+          "Correct. The dual ending «ـان» indicates two books."
+        ],
+        [
+          "D",
+          "The books are new",
+          "This expression names two books; it does not state that they are new."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-art-01",
+      "subjectCode": "ART",
+      "subject": "Art (Fine Arts)",
+      "topicCode": "COLOUR_THEORY",
+      "topic": "Colour theory and primary colours",
+      "difficulty": 2,
+      "stem": "In traditional pigment colour mixing, which set contains the three primary colours?",
+      "correctOption": "A",
+      "explanation": "The traditional subtractive pigment model identifies red, yellow and blue as the primary colours from which many other hues can be mixed.",
+      "revisionTask": "Revise primary, secondary and tertiary colours in traditional pigment theory.",
+      "options": [
+        [
+          "A",
+          "Red, yellow and blue",
+          "Correct. These are the traditional primary pigment colours taught in basic art theory."
+        ],
+        [
+          "B",
+          "Green, orange and violet",
+          "These are secondary colours formed by mixing primary colours."
+        ],
+        [
+          "C",
+          "Black, white and grey",
+          "These are achromatic colours, not the traditional primary pigment set."
+        ],
+        [
+          "D",
+          "Red, green and blue",
+          "This is the additive light model used for screens, not traditional pigment mixing."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-crs-01",
+      "subjectCode": "CRS",
+      "subject": "Christian Religious Studies",
+      "topicCode": "PARABLES_OF_JESUS",
+      "topic": "The teachings and parables of Jesus",
+      "difficulty": 2,
+      "stem": "In the parable of the Good Samaritan, which action best illustrates the central lesson?",
+      "correctOption": "D",
+      "explanation": "The Samaritan shows practical compassion by helping an injured stranger, teaching that love of neighbour is demonstrated through merciful action.",
+      "revisionTask": "Read Luke 10:25–37 and identify the actions of the priest, Levite and Samaritan.",
+      "options": [
+        [
+          "A",
+          "Avoiding people from another community",
+          "The Samaritan does the opposite by helping a stranger from a different group."
+        ],
+        [
+          "B",
+          "Giving help only to close relatives",
+          "The injured man is a stranger, not a relative."
+        ],
+        [
+          "C",
+          "Seeking public praise for charity",
+          "The parable focuses on compassion, not public recognition."
+        ],
+        [
+          "D",
+          "Showing mercy to a person in need",
+          "Correct. The Samaritan helps the wounded traveller despite social differences."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-com-01",
+      "subjectCode": "COM",
+      "subject": "Commerce",
+      "topicCode": "WHOLESALING",
+      "topic": "Wholesale trade and distribution",
+      "difficulty": 2,
+      "stem": "Which activity is most characteristic of a wholesaler in the channel of distribution?",
+      "correctOption": "B",
+      "explanation": "A wholesaler commonly purchases goods in large quantities from producers and resells them in smaller quantities to retailers.",
+      "revisionTask": "Revise the functions of wholesalers and retailers in distribution.",
+      "options": [
+        [
+          "A",
+          "Manufacturing raw materials into finished goods",
+          "Manufacturing is primarily the producer's function."
+        ],
+        [
+          "B",
+          "Buying in bulk and selling to retailers",
+          "Correct. This is a central function of a wholesaler."
+        ],
+        [
+          "C",
+          "Selling only to final consumers in single units",
+          "This is more characteristic of retail trade."
+        ],
+        [
+          "D",
+          "Providing legal representation to producers",
+          "Legal representation is not a core distribution function."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-eco-01",
+      "subjectCode": "ECO",
+      "subject": "Economics",
+      "topicCode": "LAW_OF_DEMAND",
+      "topic": "Demand and the law of demand",
+      "difficulty": 2,
+      "stem": "According to the law of demand, what generally happens to quantity demanded when the price of a good falls, other things being equal?",
+      "correctOption": "A",
+      "explanation": "The law of demand states that, ceteris paribus, a lower price is associated with a higher quantity demanded.",
+      "revisionTask": "Revise the law of demand and the meaning of ceteris paribus.",
+      "options": [
+        [
+          "A",
+          "Quantity demanded increases",
+          "Correct. A fall in price generally leads to an extension in quantity demanded."
+        ],
+        [
+          "B",
+          "Quantity demanded decreases",
+          "This is opposite to the usual inverse price-quantity relationship."
+        ],
+        [
+          "C",
+          "Supply must become zero",
+          "The law of demand does not imply that supply becomes zero."
+        ],
+        [
+          "D",
+          "The good must become inferior",
+          "A price change does not by itself change a good's classification."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-fre-01",
+      "subjectCode": "FRE",
+      "subject": "French",
+      "topicCode": "FRENCH_VOCABULARY",
+      "topic": "Everyday French vocabulary",
+      "difficulty": 2,
+      "stem": "What does the French sentence «Je vais à l'école» mean in English?",
+      "correctOption": "C",
+      "explanation": "«Je» means I, «vais» is the first-person singular form of aller (to go), and «à l'école» means to school.",
+      "revisionTask": "Revise the present tense of aller and common school-related vocabulary.",
+      "options": [
+        [
+          "A",
+          "I am leaving the house",
+          "«La maison» means the house; it does not appear in this sentence."
+        ],
+        [
+          "B",
+          "I teach at the school",
+          "The sentence uses «vais» (go), not «enseigne» (teach)."
+        ],
+        [
+          "C",
+          "I am going to school",
+          "Correct. This is the direct meaning of «Je vais à l'école»."
+        ],
+        [
+          "D",
+          "I came from school",
+          "That meaning would require a different verb construction."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-geo-01",
+      "subjectCode": "GEO",
+      "subject": "Geography",
+      "topicCode": "LONGITUDE",
+      "topic": "Latitude, longitude and time",
+      "difficulty": 2,
+      "stem": "The Prime Meridian is the line of longitude designated as:",
+      "correctOption": "A",
+      "explanation": "The Prime Meridian passes through Greenwich and is designated 0° longitude; it is the reference from which east and west longitudes are measured.",
+      "revisionTask": "Revise the major lines of latitude and longitude and their uses.",
+      "options": [
+        [
+          "A",
+          "0°",
+          "Correct. The Prime Meridian is 0° longitude."
+        ],
+        [
+          "B",
+          "23.5° N",
+          "This is the approximate latitude of the Tropic of Cancer."
+        ],
+        [
+          "C",
+          "66.5° S",
+          "This is the approximate latitude of the Antarctic Circle."
+        ],
+        [
+          "D",
+          "180°",
+          "This is the approximate position of the International Date Line, not the Prime Meridian."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-gov-01",
+      "subjectCode": "GOV",
+      "subject": "Government",
+      "topicCode": "SEPARATION_OF_POWERS",
+      "topic": "Principles of democratic government",
+      "difficulty": 2,
+      "stem": "Which principle is intended to prevent excessive concentration of governmental power by distributing functions among the legislature, executive and judiciary?",
+      "correctOption": "B",
+      "explanation": "Separation of powers allocates legislative, executive and judicial functions to distinct arms of government, helping to limit concentration of authority.",
+      "revisionTask": "Revise separation of powers and checks and balances.",
+      "options": [
+        [
+          "A",
+          "Popular sovereignty",
+          "Popular sovereignty locates ultimate political authority in the people."
+        ],
+        [
+          "B",
+          "Separation of powers",
+          "Correct. It distributes government functions among separate arms."
+        ],
+        [
+          "C",
+          "Centralisation",
+          "Centralisation concentrates authority rather than separating it."
+        ],
+        [
+          "D",
+          "One-party rule",
+          "One-party rule concerns party competition and does not describe this constitutional principle."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-hau-01",
+      "subjectCode": "HAU",
+      "subject": "Hausa",
+      "topicCode": "HAUSA_VOCABULARY",
+      "topic": "Hausa vocabulary and everyday expressions",
+      "difficulty": 2,
+      "stem": "In Hausa, what does the word «ruwa» mean?",
+      "correctOption": "D",
+      "explanation": "«Ruwa» is the Hausa word for water.",
+      "revisionTask": "Revise common Hausa nouns used in everyday communication.",
+      "options": [
+        [
+          "A",
+          "Fire",
+          "The common Hausa word for fire is «wuta»."
+        ],
+        [
+          "B",
+          "Food",
+          "«Abinci» is a common Hausa word for food."
+        ],
+        [
+          "C",
+          "House",
+          "«Gida» means house."
+        ],
+        [
+          "D",
+          "Water",
+          "Correct. «Ruwa» means water."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-his-01",
+      "subjectCode": "HIS",
+      "subject": "History",
+      "topicCode": "COLONIAL_ADMINISTRATION",
+      "topic": "Colonial administration in Nigeria",
+      "difficulty": 2,
+      "stem": "Which colonial administrative system did the British extensively use in Northern Nigeria under Lord Lugard?",
+      "correctOption": "C",
+      "explanation": "The British used indirect rule extensively in Northern Nigeria, governing through existing traditional authorities under colonial supervision.",
+      "revisionTask": "Revise the origins, features and effects of indirect rule in Nigeria.",
+      "options": [
+        [
+          "A",
+          "Direct rule",
+          "Direct rule relies more heavily on colonial officials rather than governing through local authorities."
+        ],
+        [
+          "B",
+          "Assimilation",
+          "Assimilation was more closely associated with French colonial policy."
+        ],
+        [
+          "C",
+          "Indirect rule",
+          "Correct. Lord Lugard's administration relied extensively on emirs and other traditional authorities."
+        ],
+        [
+          "D",
+          "Apartheid",
+          "Apartheid was a system of racial segregation associated with South Africa."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-hec-01",
+      "subjectCode": "HEC",
+      "subject": "Home Economics",
+      "topicCode": "NUTRITION",
+      "topic": "Food, nutrition and health",
+      "difficulty": 2,
+      "stem": "Which nutrient is chiefly required for growth and repair of body tissues?",
+      "correctOption": "A",
+      "explanation": "Proteins supply amino acids needed for growth and repair of body tissues and for the synthesis of many body substances.",
+      "revisionTask": "Revise the functions and food sources of carbohydrates, proteins, fats, vitamins and minerals.",
+      "options": [
+        [
+          "A",
+          "Protein",
+          "Correct. Protein is essential for growth and tissue repair."
+        ],
+        [
+          "B",
+          "Carbohydrate",
+          "Carbohydrate is mainly an energy-giving nutrient."
+        ],
+        [
+          "C",
+          "Water",
+          "Water is essential for transport and temperature regulation but is not the chief tissue-building nutrient."
+        ],
+        [
+          "D",
+          "Dietary fibre",
+          "Fibre supports bowel function but does not build body tissue."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-igb-01",
+      "subjectCode": "IGB",
+      "subject": "Igbo",
+      "topicCode": "IGBO_VOCABULARY",
+      "topic": "Igbo vocabulary and everyday expressions",
+      "difficulty": 2,
+      "stem": "What is the meaning of the Igbo word «ụlọ» (ụlọ)?",
+      "correctOption": "B",
+      "explanation": "«Ụlọ» is the Igbo word for house or home.",
+      "revisionTask": "Revise common Igbo nouns and their meanings in everyday contexts.",
+      "options": [
+        [
+          "A",
+          "Water",
+          "Water is «mmiri» in Igbo."
+        ],
+        [
+          "B",
+          "House or home",
+          "Correct. «Ụlọ» means house or home."
+        ],
+        [
+          "C",
+          "Tree",
+          "Tree is commonly expressed as «osisi»."
+        ],
+        [
+          "D",
+          "Market",
+          "Market is «ahịa» in Igbo."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-irs-01",
+      "subjectCode": "IRS",
+      "subject": "Islamic Studies",
+      "topicCode": "FIVE_PILLARS",
+      "topic": "The five pillars of Islam",
+      "difficulty": 2,
+      "stem": "Which of the following is the first pillar of Islam?",
+      "correctOption": "A",
+      "explanation": "The Shahadah, the declaration of faith, is the first of the five pillars of Islam.",
+      "revisionTask": "Revise the five pillars of Islam and the significance of each.",
+      "options": [
+        [
+          "A",
+          "Shahadah",
+          "Correct. The declaration of faith is the first pillar."
+        ],
+        [
+          "B",
+          "Zakah",
+          "Zakah is the obligatory almsgiving and is another pillar."
+        ],
+        [
+          "C",
+          "Sawm",
+          "Sawm is fasting during Ramadan."
+        ],
+        [
+          "D",
+          "Hajj",
+          "Hajj is the pilgrimage to Makkah."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-lit-01",
+      "subjectCode": "LIT",
+      "subject": "Literature in English",
+      "topicCode": "FIGURES_OF_SPEECH",
+      "topic": "Literary devices and figures of speech",
+      "difficulty": 2,
+      "stem": "A figure of speech that makes an explicit comparison using the words 'like' or 'as' is called:",
+      "correctOption": "D",
+      "explanation": "A simile compares two unlike things explicitly, commonly using 'like' or 'as'.",
+      "revisionTask": "Revise simile, metaphor, personification, irony and hyperbole.",
+      "options": [
+        [
+          "A",
+          "Metaphor",
+          "A metaphor makes a direct comparison without using 'like' or 'as'."
+        ],
+        [
+          "B",
+          "Personification",
+          "Personification gives human qualities to non-human things."
+        ],
+        [
+          "C",
+          "Alliteration",
+          "Alliteration is the repetition of initial consonant sounds."
+        ],
+        [
+          "D",
+          "Simile",
+          "Correct. A simile makes an explicit comparison using 'like' or 'as'."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-mus-01",
+      "subjectCode": "MUS",
+      "subject": "Music",
+      "topicCode": "MUSICAL_NOTATION",
+      "topic": "Musical notation and the staff",
+      "difficulty": 2,
+      "stem": "On a standard treble-clef staff, which note is represented by the bottom line?",
+      "correctOption": "B",
+      "explanation": "The five lines of the treble-clef staff, from bottom to top, are E, G, B, D and F.",
+      "revisionTask": "Practise identifying notes on treble- and bass-clef staves.",
+      "options": [
+        [
+          "A",
+          "C",
+          "C is not the bottom line of the treble-clef staff."
+        ],
+        [
+          "B",
+          "E",
+          "Correct. The bottom line of the treble-clef staff is E."
+        ],
+        [
+          "C",
+          "G",
+          "G is the second line from the bottom."
+        ],
+        [
+          "D",
+          "F",
+          "F is the top line of the treble-clef staff."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-phe-01",
+      "subjectCode": "PHE",
+      "subject": "Physical and Health Education",
+      "topicCode": "PHYSICAL_FITNESS",
+      "topic": "Physical fitness and exercise",
+      "difficulty": 2,
+      "stem": "Which activity is best classified as aerobic exercise when performed continuously at a moderate intensity?",
+      "correctOption": "C",
+      "explanation": "Continuous moderate-intensity jogging uses oxygen-dependent energy production and improves cardiorespiratory endurance.",
+      "revisionTask": "Revise aerobic and anaerobic activities and the components of physical fitness.",
+      "options": [
+        [
+          "A",
+          "A single maximal-weight lift",
+          "A single maximal lift is a brief, high-intensity anaerobic effort."
+        ],
+        [
+          "B",
+          "A 10-metre explosive sprint",
+          "A very short maximal sprint is predominantly anaerobic."
+        ],
+        [
+          "C",
+          "Steady jogging",
+          "Correct. Sustained moderate jogging is a typical aerobic activity."
+        ],
+        [
+          "D",
+          "A one-repetition jump",
+          "A single explosive jump is a brief anaerobic effort."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-poa-01",
+      "subjectCode": "POA",
+      "subject": "Principles of Accounts",
+      "topicCode": "ACCOUNTING_EQUATION",
+      "topic": "The accounting equation",
+      "difficulty": 2,
+      "stem": "If a business has assets of ₦850,000 and liabilities of ₦300,000, what is the owner's capital?",
+      "correctOption": "A",
+      "explanation": "The accounting equation is Assets = Capital + Liabilities. Therefore, Capital = Assets − Liabilities = ₦850,000 − ₦300,000 = ₦550,000.",
+      "revisionTask": "Practise rearranging the accounting equation to find assets, capital or liabilities.",
+      "options": [
+        [
+          "A",
+          "₦550,000",
+          "Correct. ₦850,000 − ₦300,000 = ₦550,000."
+        ],
+        [
+          "B",
+          "₦1,150,000",
+          "This adds liabilities to assets instead of subtracting them."
+        ],
+        [
+          "C",
+          "₦300,000",
+          "This is the amount of liabilities, not capital."
+        ],
+        [
+          "D",
+          "₦850,000",
+          "This is the amount of assets, not owner's capital."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-csc-01",
+      "subjectCode": "CSC",
+      "subject": "Computer Studies",
+      "topicCode": "COMPUTER_SYSTEM",
+      "topic": "Computer system and CPU functions",
+      "difficulty": 2,
+      "stem": "Which component is primarily responsible for interpreting and executing program instructions?",
+      "correctOption": "C",
+      "explanation": "The central processing unit (CPU) fetches, decodes and executes instructions, coordinating processing within the computer.",
+      "revisionTask": "Revise the functions of the control unit, arithmetic logic unit and registers.",
+      "options": [
+        [
+          "A",
+          "Monitor",
+          "A monitor is an output device that displays information."
+        ],
+        [
+          "B",
+          "Keyboard",
+          "A keyboard is an input device used to enter data."
+        ],
+        [
+          "C",
+          "Central processing unit",
+          "Correct. The CPU interprets and executes instructions."
+        ],
+        [
+          "D",
+          "Printer",
+          "A printer produces hard-copy output."
+        ]
+      ]
+    },
+    {
+      "externalKey": "sf-yor-01",
+      "subjectCode": "YOR",
+      "subject": "Yoruba",
+      "topicCode": "YORUBA_VOCABULARY",
+      "topic": "Yoruba vocabulary and everyday expressions",
+      "difficulty": 2,
+      "stem": "What is the meaning of the Yoruba word «omi»?",
+      "correctOption": "A",
+      "explanation": "«Omi» is the Yoruba word for water.",
+      "revisionTask": "Revise common Yoruba nouns and their meanings in everyday contexts.",
+      "options": [
+        [
+          "A",
+          "Water",
+          "Correct. «Omi» means water."
+        ],
+        [
+          "B",
+          "House",
+          "House is «ilé» in Yoruba."
+        ],
+        [
+          "C",
+          "Food",
+          "Food is «oúnjẹ» in Yoruba."
+        ],
+        [
+          "D",
+          "Market",
+          "Market is «ọjà» in Yoruba."
+        ]
+      ]
+    }
+  ]
+}
