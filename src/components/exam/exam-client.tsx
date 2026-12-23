@@ -78,8 +78,11 @@ export function ExamClient({
   const expiredRef = useRef(false);
   const submitRef = useRef<() => void>(() => {});
   const dialogOpenRef = useRef(false);
+  const flushRef = useRef<() => Promise<void>>(async () => {});
 
-  dialogOpenRef.current = dialogOpen;
+  useEffect(() => {
+    dialogOpenRef.current = dialogOpen;
+  }, [dialogOpen]);
 
   const current = questions[currentIndex];
   const answer = current ? (answers[current.questionId] ?? null) : null;
@@ -201,10 +204,14 @@ export function ExamClient({
       retryCountRef.current += 1;
       if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
       retryTimerRef.current = setTimeout(() => {
-        void flush();
+        void flushRef.current();
       }, delay);
     }
   }, [updateSaveState]);
+
+  useEffect(() => {
+    flushRef.current = flush;
+  }, [flush]);
 
   const selectOption = useCallback(
     (option: OptionKey) => {
@@ -301,10 +308,12 @@ export function ExamClient({
     }
   }, [flush, paper.attemptId, router, submitting]);
 
-  submitRef.current = () => {
-    setDialogOpen(false);
-    void submit();
-  };
+  useEffect(() => {
+    submitRef.current = () => {
+      setDialogOpen(false);
+      void submit();
+    };
+  }, [submit]);
 
   // Restore queued answers and retry them.
   useEffect(() => {
