@@ -272,6 +272,7 @@ export async function submitAttempt(
     id: string;
     mode: AttemptMode;
     status: string;
+    question_count: number;
     duration_seconds: number;
     started_at: string | null;
     expires_at: string | null;
