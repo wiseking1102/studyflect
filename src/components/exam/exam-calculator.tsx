@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Calculator as CalculatorIcon, Delete, X } from "lucide-react";
 
-function evaluate(input: string): number | null {
+export function evaluateCalculatorExpression(input: string): number | null {
   const tokens = input.match(/(?:\d+\.?\d*|\.\d+|[+\-*/()%])/g);
   if (!tokens || tokens.join("") !== input.replace(/\s/g, "")) return null;
   let index = 0;
@@ -61,7 +61,7 @@ export function ExamCalculator() {
     if (key === "AC") { setDisplay("0"); setJustCalculated(false); return; }
     if (key === "⌫") { setDisplay((v) => v.length <= 1 ? "0" : v.slice(0, -1)); setJustCalculated(false); return; }
     if (key === "=") {
-      const result = evaluate(display.replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-"));
+      const result = evaluateCalculatorExpression(display.replaceAll("×", "*").replaceAll("÷", "/").replaceAll("−", "-"));
       if (result !== null) { setDisplay(String(result)); setJustCalculated(true); }
       return;
     }
