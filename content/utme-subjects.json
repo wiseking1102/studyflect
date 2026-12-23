@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 1,
+  "exam": "JAMB UTME",
+  "catalogueEdition": "2025 IBASS syllabus reference, to be rechecked against the current JAMB portal before each cycle",
+  "officialSyllabusIndex": "https://ibass.jamb.gov.ng/e-syllabus",
+  "yearsRequested": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "subjects": [
+    {
+      "code": "ENG",
+      "name": "Use of English",
+      "compulsory": true,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "MTH",
+      "name": "Mathematics",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "PHY",
+      "name": "Physics",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "CHM",
+      "name": "Chemistry",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "BIO",
+      "name": "Biology",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "AGR",
+      "name": "Agricultural Science",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "ARB",
+      "name": "Arabic",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "ART",
+      "name": "Art (Fine Arts)",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "CRS",
+      "name": "Christian Religious Studies",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "COM",
+      "name": "Commerce",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "ECO",
+      "name": "Economics",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "FRE",
+      "name": "French",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "GEO",
+      "name": "Geography",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "GOV",
+      "name": "Government",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "HAU",
+      "name": "Hausa",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "HIS",
+      "name": "History",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "HEC",
+      "name": "Home Economics",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "IGB",
+      "name": "Igbo",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "IRS",
+      "name": "Islamic Studies",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "LIT",
+      "name": "Literature in English",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "MUS",
+      "name": "Music",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "PHE",
+      "name": "Physical and Health Education",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "ACC",
+      "name": "Principles of Accounts",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "CSC",
+      "name": "Computer Studies",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    },
+    {
+      "code": "YOR",
+      "name": "Yoruba",
+      "compulsory": false,
+      "historicalYears": [
+        {
+          "year": 2019,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2020,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2021,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2022,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2023,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2024,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2025,
+          "status": "awaiting_rights_cleared_import"
+        },
+        {
+          "year": 2026,
+          "status": "awaiting_rights_cleared_import"
+        }
+      ]
+    }
+  ]
+}
