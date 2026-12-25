@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { PRODUCT_NAME } from "@/config/brand";
+import { requireAdmin } from "@/features/admin/access";
+import { signOutAction } from "@/app/(auth)/actions";
+const links = [["/admin","Overview"],["/admin/users","Users"],["/admin/content","Question bank"],["/admin/exams","Exams"],["/admin/reports","Reports"],["/admin/settings","Administration"]] as const;
+export default async function AdminLayout({children}:{children:React.ReactNode}) {
+ const {user,role}=await requireAdmin();
+ return <div className="min-h-dvh bg-page"><header className="sticky top-0 z-30 border-b border-black/[0.06] bg-surface"><div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-4 px-5"><Link href="/admin" className="font-semibold text-ink">{PRODUCT_NAME} <span className="font-normal text-ink-muted">Admin</span></Link><div className="flex items-center gap-3 text-sm"><span className="hidden text-ink-muted sm:inline">{user.email ?? "Administrator"} · {role}</span><Link href="/dashboard" className="px-3 py-2 text-ink-muted">Student view</Link><form action={signOutAction}><button className="px-3 py-2 text-ink-muted">Sign out</button></form></div></div></header><div className="mx-auto grid max-w-7xl gap-8 px-5 py-7 md:grid-cols-[13rem_minmax(0,1fr)]"><nav aria-label="Admin sections" className="md:sticky md:top-24 md:self-start"><p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">Workspace</p><ul className="flex gap-1 overflow-x-auto md:flex-col">{links.map(([href,label])=><li key={href}><Link href={href} className="block min-h-11 whitespace-nowrap rounded-xl px-3 py-3 text-sm font-medium text-ink-muted hover:bg-surface hover:text-ink">{label}</Link></li>)}</ul></nav><main id="main" className="min-w-0">{children}</main></div></div>;
+}
