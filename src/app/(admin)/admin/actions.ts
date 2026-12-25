@@ -21,6 +21,9 @@ export async function setQuestionStatusAction(fd:FormData) {
  const id=String(fd.get("question_id")??""),status=String(fd.get("status")??"");
  const allowed:Record<AdminRole,string[]>={editor:["draft","in_review"],reviewer:["in_review","approved","retired"],admin:["draft","in_review","approved","published","retired"]};
  if(!id||!allowed[role].includes(status)) throw new Error("Invalid status.");
+ const {data:current,error:readError}=await supabase.from("questions").select("status").eq("id",id).single();
+ if(readError||!current) throw new Error("Question not found.");
+ if(status==="published"&&current.status!=="approved") throw new Error("Approve the question before publishing it.");
  const patch:any={status}; if(status==="published") patch.published_at=new Date().toISOString(); if(status==="draft") patch.published_at=null;
  const {error}=await supabase.from("questions").update(patch).eq("id",id); if(error) throw new Error(error.message);
  await audit(supabase,user.id,"question.status_changed","question",id,null,{status}); revalidatePath("/admin/content"); revalidatePath("/practice");
@@ -39,7 +42,7 @@ export async function toggleExamTemplateAction(fd:FormData) {
  await audit(supabase,user.id,active?"exam_template.activated":"exam_template.deactivated","exam_template",id,null);revalidatePath("/admin/exams");revalidatePath("/mock");
 }
 export async function setReportStatusAction(fd:FormData) {
- const {user,supabase}=await guard(["admin","reviewer"]);const id=String(fd.get("report_id")??""),status=String(fd.get("status")??"");if(!id||!["open","reviewing","resolved","dismissed"].includes(status))throw new Error("Invalid report status.");
+ const {user,supabase}=await guard(["admin","reviewer"]);const id=String(fd.get("report_id")??""),status=String(fd.get("status")??"");if(!id||!["open","resolved","dismissed"].includes(status))throw new Error("Invalid report status.");
  const {error}=await supabase.from("question_reports").update({status}).eq("id",id);if(error)throw new Error(error.message);await audit(supabase,user.id,"question_report.status_changed","question_report",id,null,{status});revalidatePath("/admin/reports");
 }
 export async function setUserBanAction(fd:FormData) {
