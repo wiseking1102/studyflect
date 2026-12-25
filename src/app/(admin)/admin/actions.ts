@@ -12,7 +12,7 @@ async function guard(allowed:AdminRole[]) {
  if(!role||!allowed.includes(role)) throw new Error("Permission denied.");
  return {user,role,supabase};
 }
-async function audit(s:any,actor:string,action:string,type:string,id:string|null,target:string|null,metadata:Record<string,unknown>={}) {
+async function audit(s:ReturnType<typeof createAdminSupabase>,actor:string,action:string,type:string,id:string|null,target:string|null,metadata:Record<string,unknown>={}) {
  const {error}=await s.from("admin_audit_logs").insert({actor_id:actor,action,entity_type:type,entity_id:id,target_user_id:target,metadata});
  if(error) throw new Error("Audit log failed: "+error.message);
 }
@@ -24,7 +24,7 @@ export async function setQuestionStatusAction(fd:FormData) {
  const {data:current,error:readError}=await supabase.from("questions").select("status").eq("id",id).single();
  if(readError||!current) throw new Error("Question not found.");
  if(status==="published"&&current.status!=="approved") throw new Error("Approve the question before publishing it.");
- const patch:any={status}; if(status==="published") patch.published_at=new Date().toISOString(); if(status==="draft") patch.published_at=null;
+ const patch:{status:string;published_at?:string|null}={status}; if(status==="published") patch.published_at=new Date().toISOString(); if(status==="draft") patch.published_at=null;
  const {error}=await supabase.from("questions").update(patch).eq("id",id); if(error) throw new Error(error.message);
  await audit(supabase,user.id,"question.status_changed","question",id,null,{status}); revalidatePath("/admin/content"); revalidatePath("/practice");
 }
