@@ -76,7 +76,7 @@ export function PhoneAuth({ mode, next }: Props) {
   async function verifyCode(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
-    if (!verifiedPhone || !/^\\d{6}$/.test(otp)) {
+    if (!verifiedPhone || !/^[0-9]{6}$/.test(otp)) {
       setError("Enter the six-digit code sent to your phone.");
       return;
     }
@@ -119,7 +119,7 @@ export function PhoneAuth({ mode, next }: Props) {
         <form onSubmit={verifyCode} className="space-y-4">
           <div>
             <Label htmlFor="otp">6-digit verification code</Label>
-            <Input id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="123456" value={otp} onChange={(event) => setOtp(event.target.value.replace(/\\D/g, "").slice(0, 6))} required className="mt-1.5 tracking-[0.3em]" />
+            <Input id="otp" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} placeholder="123456" value={otp} onChange={(event) => setOtp(event.target.value.replace(/[^0-9]/g, "").slice(0, 6))} required className="mt-1.5 tracking-[0.3em]" />
             <FieldHint>{"Sent to " + verifiedPhone + ". Check your SMS inbox."}</FieldHint>
           </div>
           {error ? <FieldError>{error}</FieldError> : null}
