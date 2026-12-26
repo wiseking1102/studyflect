@@ -45,6 +45,7 @@ const faqs = [
 export default function HelpPage() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
+      <header className="page-band" style={{ "--band": "var(--cover-wine)" } as React.CSSProperties}>
       <p className="text-[0.9375rem] font-semibold text-primary">Support</p>
       <h1 className="mt-1.5 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]">
         Help
@@ -52,6 +53,7 @@ export default function HelpPage() {
       <p className="measure mt-3 text-[1.0625rem] text-ink-muted">
         Short answers to the questions we get most.
       </p>
+      </header>
 
       <dl className="mt-8 overflow-hidden rounded-[24px] bg-surface shadow-[var(--shadow-soft)]">
         {faqs.map((faq) => (

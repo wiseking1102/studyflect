@@ -149,3 +149,32 @@
     scroll-behavior: auto;
   }
 }
+
+/* Edge fade so the hero copy sits on solid navy, not on the photo. */
+.hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--brand-deep) 0%, transparent 28%);
+}
+
+@media (min-width: 1024px) {
+  .hero-fade {
+    background: linear-gradient(to right, var(--brand-deep) 0%, transparent 34%);
+  }
+}
+
+/* Solid colour band behind each page title. */
+.page-band {
+  border-radius: 24px;
+  background: var(--band, var(--cover-blue));
+  border-bottom: 6px solid var(--cover-amber);
+  padding: 1.75rem 1.5rem;
+}
+
+.page-band :is(h1, p) {
+  color: var(--surface);
+}
+
+.page-band > :first-child {
+  margin-top: 0;
+}
