@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, MonitorCheck, NotebookPen, Timer } from "lucide-react";
+import { ChevronRight } from "lucide-react";
+import { Bookshelf } from "@/components/marketing/bookshelf";
+import { HeroBooks } from "@/components/marketing/hero-books";
+import { ScrollScene } from "@/components/marketing/scroll-scene";
+import { StoryBook } from "@/components/marketing/story-book";
 import { SampleQuestionMoment } from "@/components/marketing/sample-question";
 import { ExamPreview } from "@/components/marketing/exam-preview";
 import { ButtonLink } from "@/components/ui/button";
@@ -11,98 +15,41 @@ export const metadata: Metadata = {
   title: `${PRODUCT_NAME}: UTME practice that shows you what to study next`,
 };
 
-const features = [
-  {
-    icon: MonitorCheck,
-    title: "The real exam screen, rehearsed",
-    body: "Question map, subject tabs, a server-timed clock and answers that survive a dropped connection. You meet the interface before exam day, not on it.",
-  },
-  {
-    icon: NotebookPen,
-    title: "Every mistake becomes a task",
-    body: "Each wrong option gets an explanation, the syllabus topic, and one revision task. Your mistakes collect in one list you can work through.",
-  },
-  {
-    icon: Timer,
-    title: "Raw scores, honest review",
-    body: "You see correct, wrong, unanswered and time used, with the number of questions in each paper. We do not invent a JAMB score.",
-  },
-];
-
 export default function LandingPage() {
   return (
     <>
-      <section className="bg-surface">
-        <div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 text-center sm:pb-28 sm:pt-24">
-          <p className="text-[0.9375rem] font-semibold tracking-[-0.01em] text-primary">
-            Computer-based UTME practice
-          </p>
-          <h1 className="mx-auto mt-3 max-w-4xl text-[clamp(2.5rem,7vw,4.75rem)] font-bold leading-[1.03] tracking-[-0.035em] text-ink">
-            Practise like it is exam day.
-          </h1>
-          <p className="measure mx-auto mt-5 text-[1.1875rem] leading-relaxed text-ink-muted sm:text-[1.3125rem]">
-            Full mocks on a screen that matches the CBT interface, a review of
-            every option, and a dashboard that tells you what to study next.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
-            <ButtonLink href="/sign-up" size="lg">
-              Start with a free sample
-            </ButtonLink>
-            <Link
-              href="/how-it-works"
-              className="inline-flex min-h-11 items-center rounded-full px-2 text-[1.0625rem] font-medium text-primary hover:underline"
-            >
-              See how a mock runs
-              <ChevronRight aria-hidden="true" className="ml-0.5 size-4" />
-            </Link>
+      <section className="overflow-hidden bg-brand-deep">
+        <ScrollScene tilt className="mx-auto grid w-full max-w-6xl items-center gap-6 px-5 py-12 text-center lg:grid-cols-2 lg:py-24 lg:text-left">
+          <div>
+            <p className="text-[0.9375rem] font-semibold text-[var(--cover-amber)]">Computer-based UTME practice</p>
+            <h1 className="mt-3 text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
+              Practise like it is exam day.
+            </h1>
+            <p className="measure mx-auto mt-5 text-[1.125rem] leading-relaxed text-brand-mist lg:mx-0">
+              Full mocks on a screen that matches the CBT interface, a review of every option, and a dashboard that tells you what to study next.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start">
+              <ButtonLink href="/sign-up" size="lg" variant="accent">Start with a free sample</ButtonLink>
+              <Link href="/how-it-works" className="inline-flex min-h-12 items-center text-[1.0625rem] font-medium text-white hover:underline">
+                See how a mock runs
+                <ChevronRight aria-hidden="true" className="ml-0.5 size-4" />
+              </Link>
+            </div>
+            <p className="mt-5 text-[0.8125rem] text-brand-mist">No NIN, no registration details, no promises about scores.</p>
           </div>
-          <p className="mx-auto mt-5 max-w-xl text-[0.8125rem] text-ink-muted">
-            No NIN, no registration details, no promises about scores.
-          </p>
-          <ExamPreview />
-        </div>
+          <HeroBooks />
+        </ScrollScene>
+      </section>
+
+      <StoryBook />
+
+      <section className="bg-surface px-5 pb-4">
+        <div className="rise mx-auto max-w-6xl"><ExamPreview /></div>
       </section>
 
       <SampleQuestionMoment question={LANDING_SAMPLE} />
 
-      <section
-        aria-labelledby="what-you-get"
-        className="bg-surface"
-      >
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:py-28">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-[0.9375rem] font-semibold text-primary">
-              Built for the day
-            </p>
-            <h2
-              id="what-you-get"
-              className="mt-2 text-[2rem] leading-[1.08] tracking-[-0.03em] sm:text-[2.75rem]"
-            >
-              Everything you need between a wrong answer and the next one.
-            </h2>
-          </div>
-          <dl className="mx-auto mt-14 max-w-4xl space-y-12">
-            {features.map((item) => (
-              <div
-                key={item.title}
-                className="grid gap-4 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8"
-              >
-                <span className="flex size-14 items-center justify-center rounded-[18px] bg-primary-tint text-primary">
-                  <item.icon aria-hidden="true" className="size-7" />
-                </span>
-                <div>
-                  <dt className="text-[1.5rem] font-semibold tracking-[-0.02em] text-ink">
-                    {item.title}
-                  </dt>
-                  <dd className="measure mt-2 text-[1.0625rem] leading-relaxed text-ink-muted">
-                    {item.body}
-                  </dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      <Bookshelf />
 
       <section aria-labelledby="honesty" className="mx-auto w-full max-w-6xl px-5 py-20 sm:py-28">
         <div className="grid gap-10 md:grid-cols-2 md:gap-16">

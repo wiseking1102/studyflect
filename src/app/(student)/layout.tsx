@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { redirect } from "next/navigation";
-import { PRODUCT_NAME } from "@/config/brand";
 import { getCurrentUser } from "@/lib/supabase/server";
 import { BottomNav, SideRail } from "@/components/student/app-nav";
 import { signOutAction } from "@/app/(auth)/actions";
@@ -20,9 +20,7 @@ export default async function StudentLayout({
           <Link
             href="/dashboard"
             className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
-          >
-            {PRODUCT_NAME}
-          </Link>
+          ><Logo /></Link>
           <form action={signOutAction}>
             <button
               type="submit"

@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type Variant = "primary" | "secondary" | "quiet" | "danger" | "inverse";
+type Variant = "accent" | "primary" | "secondary" | "quiet" | "danger" | "inverse";
 type Size = "sm" | "md" | "lg";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-50 select-none";
 
 const variants: Record<Variant, string> = {
+  accent: "bg-[var(--cover-amber)] text-brand-deep hover:brightness-105",
   primary: "bg-primary text-white hover:bg-primary-hover",
   secondary:
     "bg-surface-muted text-ink hover:bg-border/60",

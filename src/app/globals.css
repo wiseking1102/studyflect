@@ -1,8 +1,13 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/motion.css";
+@import "../styles/book3d.css";
 
 @theme inline {
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-night: var(--brand-night);
+  --color-brand-mist: var(--brand-mist);
+  --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
   --color-page: var(--page);

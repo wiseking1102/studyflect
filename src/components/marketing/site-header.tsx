@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { PRODUCT_NAME } from "@/config/brand";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -17,9 +18,7 @@ export function SiteHeader() {
           href="/"
           className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
           aria-label={`${PRODUCT_NAME} home`}
-        >
-          {PRODUCT_NAME}
-        </Link>
+        ><Logo /></Link>
         <nav aria-label="Main" className="hidden flex-1 justify-center md:flex">
           <ul className="flex items-center gap-1">
             {links.map((link) => (

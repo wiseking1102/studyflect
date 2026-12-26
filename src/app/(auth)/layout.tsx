@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { INDEPENDENCE_NOTICE, PRODUCT_NAME } from "@/config/brand";
+import { Logo } from "@/components/brand/logo";
+import { INDEPENDENCE_NOTICE } from "@/config/brand";
 
 export default function AuthLayout({
   children,
@@ -13,9 +14,7 @@ export default function AuthLayout({
           <Link
             href="/"
             className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
-          >
-            {PRODUCT_NAME}
-          </Link>
+          ><Logo /></Link>
         </div>
       </header>
       <main
