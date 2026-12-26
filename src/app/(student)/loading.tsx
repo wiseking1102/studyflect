@@ -1,10 +1,15 @@
-import { LogoMark } from "@/components/brand/logo";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function Loading() {
   return (
-    <div role="status" className="flex min-h-[50dvh] flex-col items-center justify-center gap-4">
-      <LogoMark className="h-14 w-auto animate-pulse" />
-      <p className="text-sm text-ink-muted">Opening your books</p>
+    <div role="status" className="loader space-y-8">
+      <span className="sr-only">Loading your page</span>
+      <Skeleton className="h-36 w-full rounded-[24px]" />
+      <Skeleton className="h-52 w-full rounded-[18px]" />
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Skeleton className="h-28 rounded-[18px]" />
+        <Skeleton className="h-28 rounded-[18px]" />
+      </div>
     </div>
   );
 }

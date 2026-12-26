@@ -1,3 +1,4 @@
+import { Fragment, type CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -29,7 +30,7 @@ export default function LandingPage() {
       <section className="relative isolate overflow-hidden bg-brand-deep lg:min-h-[46rem]">
         <div className="relative aspect-[4/3] w-full sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[64%]">
           <Image
-            src="/media/hero-exam.jpg"
+            src="/media/hero-exam-v2.jpg"
             alt="A student taking a sample StudyFlect exam on a computer in a test centre"
             fill
             priority
@@ -42,7 +43,11 @@ export default function LandingPage() {
           <div className="max-w-xl lg:max-w-[28rem]">
             <p className="text-[0.9375rem] font-semibold text-[var(--cover-amber)]">Computer-based UTME practice</p>
             <h1 className="mt-3 text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[1.02] tracking-[-0.035em] text-white">
-              Practise like it is exam day.
+              {"Practise like it is exam day.".split(" ").map((word, index) => (
+                <Fragment key={index}>
+                  <span className="word" style={{ "--i": index } as CSSProperties}>{word}</span>{" "}
+                </Fragment>
+              ))}
             </h1>
             <p className="measure mt-5 text-[1.125rem] leading-relaxed text-brand-mist">
               Full mocks on a screen that matches the CBT interface, a review of every option, and a dashboard that tells you what to study next.
@@ -63,7 +68,7 @@ export default function LandingPage() {
         <ul className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature) => (
             <li key={feature.title} className="rise">
-              <Link href={feature.href} className="flex h-full min-h-40 flex-col gap-3 rounded-[20px] p-6 text-white" style={{ background: `var(${feature.colour})` }}>
+              <Link href={feature.href} className="lift flex h-full min-h-40 flex-col gap-3 rounded-[20px] p-6 text-white" style={{ background: `var(${feature.colour})` }}>
                 <feature.icon aria-hidden="true" className="size-8 text-[var(--cover-amber)]" />
                 <span className="text-[1.25rem] font-bold leading-tight">{feature.title}</span>
                 <span className="text-[0.9375rem] leading-relaxed">{feature.body}</span>
@@ -75,7 +80,7 @@ export default function LandingPage() {
 
       <StoryBook />
 
-      <section className="bg-primary-tint px-5 pb-14">
+      <section className="overflow-x-clip bg-primary-tint px-5 pb-14">
         <div className="rise mx-auto max-w-6xl"><ExamPreview /></div>
       </section>
 

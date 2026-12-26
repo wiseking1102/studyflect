@@ -55,17 +55,17 @@ export default function HelpPage() {
       </p>
       </header>
 
-      <dl className="mt-8 overflow-hidden rounded-[24px] bg-surface shadow-[var(--shadow-soft)]">
+      <div className="mt-8 space-y-3">
         {faqs.map((faq) => (
-          <div
-            key={faq.question}
-            className="border-b border-black/[0.06] px-6 py-5 last:border-b-0"
-          >
-            <dt className="text-base font-semibold text-ink">{faq.question}</dt>
-            <dd className="measure mt-2 text-ink-muted">{faq.answer}</dd>
-          </div>
+          <details key={faq.question} className="faq rounded-[18px] bg-surface shadow-[var(--shadow-soft)]">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-6 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              {faq.question}
+              <span aria-hidden="true" className="faq-sign text-2xl text-primary">+</span>
+            </summary>
+            <p className="measure px-6 pb-5 text-ink-muted">{faq.answer}</p>
+          </details>
         ))}
-      </dl>
+      </div>
 
       <p className="measure mt-8 text-sm text-ink-muted">
         Still stuck? Write to{" "}

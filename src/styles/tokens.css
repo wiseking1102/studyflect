@@ -1,40 +1,42 @@
 /*
  * Colour tokens. Every colour in the app comes from this file.
- * Character: Apple-style calm. White and soft grey surfaces, near-black type,
- * the logo blue with an amber accent, generous space, no gradients or neon.
+ * Character: StudyFlect's own. Violet and coral on soft lavender, plum for
+ * dark sections, chunky pressable controls, no neon.
  */
 :root {
-  --ink: #1d1d1f;
-  --ink-muted: #6e6e73;
-  --page: #eef3fc;
+  --ink: #1c1533;
+  --ink-muted: #635d7a;
+  --page: #f8f6ff;
   --surface: #ffffff;
-  --surface-muted: #eaf0fb;
-  --primary: #2456a6;
-  --primary-hover: #1c4587;
-  --primary-tint: #e9eff9;
-  --border: #d2d2d7;
-  --border-strong: #86868b;
+  --surface-muted: #f0ecfd;
+  --primary: #5b35d5;
+  --primary-hover: #4a27bd;
+  --primary-tint: #efeaff;
+  --border: #dcd6ef;
+  --border-strong: #8a83a3;
   --success: #16803d;
   --error: #b42318;
   --teal: #0f766e;
-  --amber: #f4b740;
-  --amber-tint: #fdf3dc;
-  --amber-ink: #6b4e00;
-  --inverse-surface: #1d1d1f;
+  --amber: #ff8a65;
+  --amber-tint: #fff0ea;
+  --amber-ink: #8a2c10;
+  --inverse-surface: #1c1533;
   --inverse-ink: #f5f5f7;
   --inverse-muted: #a1a1a6;
-  --focus-ring: #2456a6;
-  --brand-deep: #0b1830;
-  --brand-night: #142647;
-  --brand-mist: #b7c4de;
+  --focus-ring: #5b35d5;
+  --brand-deep: #1b1040;
+  --brand-night: #2b1a63;
+  --brand-mist: #d3caf7;
   --paper: #fbf7ee;
+  --accent-lip: #c9542f;
+  --primary-lip: #3a1f9a;
   --tint-teal: #e2f3f0;
   --paper-edge: #d9d0bb;
-  --cover-blue: #2456a6;
-  --cover-teal: #0f766e;
-  --cover-wine: #8c2f39;
-  --cover-plum: #54407f;
-  --cover-amber: #f4b740;
+  --cover-blue: #5b35d5;
+  --cover-teal: #0d7464;
+  --cover-wine: #b0285a;
+  --cover-plum: #2d4bc0;
+  --cover-amber: #ff8a65;
   --overlay: rgba(29, 29, 31, 0.4);
   --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
   --shadow-overlay: 0 12px 48px rgba(0, 0, 0, 0.18);

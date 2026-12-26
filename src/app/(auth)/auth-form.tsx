@@ -37,7 +37,7 @@ export function AuthForm({ mode, action, next, oauthError = false }: Props) {
         <>
           <form action={googleAction} className="mt-6 space-y-2">
             {next ? <input type="hidden" name="next" value={next} /> : null}
-            <Button type="submit" size="lg" block variant="secondary" disabled={googlePending}>
+            <Button type="submit" size="lg" block variant="secondary" loading={googlePending}>
               {googlePending ? "Connecting to Google..." : "Continue with Google"}
             </Button>
             {googleState.error ? <FieldError>{googleState.error}</FieldError> : null}
@@ -63,7 +63,7 @@ export function AuthForm({ mode, action, next, oauthError = false }: Props) {
           {mode !== "recover" ? <div><Label htmlFor="password" className="text-[0.9375rem]">{text.password}</Label><PasswordInput id="password" name="password" autoComplete={mode === "sign-up" ? "new-password" : "current-password"} minLength={8} required className="mt-1.5" /></div> : null}
           {state.error ? <FieldError>{state.error}</FieldError> : null}
           {state.message ? <Notice tone="success">{state.message}</Notice> : null}
-          <Button type="submit" size="lg" block disabled={pending} className="mt-2">{pending ? "Working..." : text.submit}</Button>
+          <Button type="submit" size="lg" block loading={pending} className="mt-2">{pending ? "Working..." : text.submit}</Button>
         </form>
       )}
       <div className="mt-6 space-y-2.5 text-center text-[0.8125rem] text-ink-muted">
