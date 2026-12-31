@@ -1,11 +1,12 @@
+import { getSettings } from "@/features/settings/server";
 import type { Metadata } from "next";
 import { ReadingProgress } from "@/components/marketing/reading-progress";
 import { Notice } from "@/components/ui/notice";
-import { SUPPORT_EMAIL } from "@/config/brand";
 
 export const metadata: Metadata = { title: "Refunds" };
 
-export default function RefundsPage() {
+export default async function RefundsPage() {
+  const { supportEmail } = await getSettings();
   return (
     <>
       <ReadingProgress />
@@ -53,7 +54,7 @@ export default function RefundsPage() {
           <section>
             <h2 className="text-[1.375rem]">How to ask</h2>
             <p className="measure mt-2 text-ink-muted">
-              Write to {SUPPORT_EMAIL} with the payment reference, the email on
+              Write to {supportEmail} with the payment reference, the email on
               the account, and what went wrong. We answer with a decision and the
               reason.
             </p>

@@ -1,11 +1,13 @@
+import { getSettings } from "@/features/settings/server";
 import type { Metadata } from "next";
 import { ReadingProgress } from "@/components/marketing/reading-progress";
 import { Notice } from "@/components/ui/notice";
-import { PRODUCT_NAME, SUPPORT_EMAIL } from "@/config/brand";
+import { PRODUCT_NAME } from "@/config/brand";
 
 export const metadata: Metadata = { title: "Privacy" };
 
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const { supportEmail } = await getSettings();
   return (
     <>
       <ReadingProgress />
@@ -63,7 +65,7 @@ export default function PrivacyPage() {
             <h2 className="text-[1.375rem]">Your choices</h2>
             <p className="measure mt-2 text-ink-muted">
               You can ask us to delete your account and its attempts. Write to{" "}
-              {SUPPORT_EMAIL}. We will confirm when it is done.
+              {supportEmail}. We will confirm when it is done.
             </p>
           </section>
 
