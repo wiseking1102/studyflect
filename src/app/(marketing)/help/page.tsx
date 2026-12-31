@@ -1,6 +1,6 @@
+import { getSettings } from "@/features/settings/server";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SUPPORT_EMAIL } from "@/config/brand";
 
 export const metadata: Metadata = { title: "Help" };
 
@@ -42,7 +42,8 @@ const faqs = [
   },
 ];
 
-export default function HelpPage() {
+export default async function HelpPage() {
+  const { supportEmail } = await getSettings();
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:py-20">
       <header className="page-band" style={{ "--band": "var(--cover-wine)" } as React.CSSProperties}>
@@ -69,8 +70,8 @@ export default function HelpPage() {
 
       <p className="measure mt-8 text-sm text-ink-muted">
         Still stuck? Write to{" "}
-        <Link href={`mailto:${SUPPORT_EMAIL}`} className="text-primary underline">
-          {SUPPORT_EMAIL}
+        <Link href={`mailto:${supportEmail}`} className="text-primary underline">
+          {supportEmail}
         </Link>
         . This address is a placeholder until the domain is chosen.
       </p>

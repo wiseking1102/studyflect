@@ -37,13 +37,13 @@ export function BottomNav() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                aria-label={item.label}
                 className={[
-                  "flex min-h-14 flex-col items-center justify-center gap-0.5 px-1 text-[0.6875rem] font-medium transition-colors",
+                  "flex min-h-14 items-center justify-center transition-colors",
                   active ? "text-primary" : "text-ink-muted",
                 ].join(" ")}
               >
-                <item.icon aria-hidden="true" className="size-5" />
-                {item.label}
+                <item.icon aria-hidden="true" className="size-6" />
               </Link>
             </li>
           );
@@ -68,15 +68,16 @@ export function SideRail() {
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                aria-label={item.label}
+                title={item.label}
                 className={[
-                  "flex min-h-11 items-center gap-3 rounded-full px-4 text-[0.9375rem] font-medium transition-colors",
+                  "grid size-12 place-items-center rounded-full transition-colors",
                   active
                     ? "bg-primary-tint text-primary"
                     : "text-ink-muted hover:bg-surface hover:text-ink",
                 ].join(" ")}
               >
-                <item.icon aria-hidden="true" className="size-[1.15rem]" />
-                {item.label}
+                <item.icon aria-hidden="true" className="size-5" />
               </Link>
             </li>
           );

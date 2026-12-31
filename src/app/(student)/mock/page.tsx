@@ -47,8 +47,8 @@ export default async function MockPage() {
       </header>
 
       {templates.length === 0 ? (
-        <Notice tone="warn" title="No active mock template">
-          An administrator needs to seed an exam template before mocks can run.
+        <Notice tone="warn" title="Mock is closed">
+          Check back soon. Topic practice is open.
         </Notice>
       ) : (
         <ul className="space-y-5">
@@ -74,6 +74,7 @@ export default async function MockPage() {
                   {template.notes}
                 </p>
               ) : null}
+              <p className="mt-3 text-sm text-ink-muted">A shorter paper with less time runs while the question bank grows.</p>
               <div className="mt-6">
                 <StartAttempt
                   mode="mock"
@@ -87,11 +88,6 @@ export default async function MockPage() {
         </ul>
       )}
 
-      <p className="measure text-[0.8125rem] leading-relaxed text-ink-muted">
-        Exam rules come from the template in the database. The provisional 2026
-        manual lists 180 questions and 7,200 seconds. Confirm the 2027 manual
-        before you rely on a match.
-      </p>
     </div>
   );
 }

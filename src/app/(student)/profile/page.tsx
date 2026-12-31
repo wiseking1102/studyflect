@@ -1,13 +1,15 @@
+import { getSettings } from "@/features/settings/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getProfileContext } from "@/features/auth/profile";
 import { ButtonLink } from "@/components/ui/button";
-import { INDEPENDENCE_NOTICE, SUPPORT_EMAIL } from "@/config/brand";
+import { INDEPENDENCE_NOTICE } from "@/config/brand";
 
 export const metadata: Metadata = { title: "Profile" };
 
 export default async function ProfilePage() {
+  const { supportEmail } = await getSettings();
   const profile = await getProfileContext();
   if (!profile) redirect("/sign-in");
 
@@ -53,8 +55,8 @@ export default async function ProfilePage() {
         </p>
         <p className="measure mt-3 text-ink-muted">
           To delete your account and attempts, write to{" "}
-          <Link href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline">
-            {SUPPORT_EMAIL}
+          <Link href={`mailto:${supportEmail}`} className="text-primary hover:underline">
+            {supportEmail}
           </Link>
           . Check the{" "}
           <Link href="/privacy" className="text-primary hover:underline">

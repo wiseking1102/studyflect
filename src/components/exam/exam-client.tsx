@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Flag } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, CloudOff, Flag, LayoutGrid, LoaderCircle, X } from "lucide-react";
 import { ExamCalculator } from "@/components/exam/exam-calculator";
 import type { OptionKey, Paper } from "@/lib/exam/types";
 import {
@@ -484,9 +484,11 @@ export function ExamClient({
           </div>
           <div className="flex items-center gap-3 pb-1">
             <ExamCalculator />
-            <p aria-live="off" className="text-[0.8125rem] font-medium text-white/90">
-              <span className="sr-only">Save status: </span>
-              {saveLabel}
+            <p aria-live="off" title={saveLabel} className="text-white">
+              <span className="sr-only">Save status: {saveLabel}</span>
+              {saveState === "saved" ? <Check aria-hidden="true" className="size-5" />
+                : saveState === "saving" ? <LoaderCircle aria-hidden="true" className="size-5 animate-spin motion-reduce:animate-none" />
+                : <CloudOff aria-hidden="true" className="size-5" />}
             </p>
             {isPractice ? (
               <p className="rounded-md bg-[#0b5da8] px-3 py-1 text-[0.8125rem] font-semibold text-white">
@@ -618,26 +620,14 @@ export function ExamClient({
               ) : null}
 
               <div className="measure mt-6 flex flex-wrap items-center gap-3 max-md:[&>button:not([aria-pressed])]:hidden">
-                <Button
-                  variant="secondary"
-                  onClick={() => goToIndex(currentIndex - 1)}
-                  disabled={currentIndex === 0}
-                >
-                  Previous
+                <Button variant="secondary" aria-label="Previous question" onClick={() => goToIndex(currentIndex - 1)} disabled={currentIndex === 0}>
+                  <ChevronLeft aria-hidden="true" className="size-5" />
                 </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => void toggleFlag()}
-                  aria-pressed={flagged.has(current.questionId)}
-                >
-                  <Flag aria-hidden="true" className="size-4" />
-                  {flagged.has(current.questionId) ? "Unflag" : "Flag"}
+                <Button variant={flagged.has(current.questionId) ? "primary" : "secondary"} aria-label="Flag question" onClick={() => void toggleFlag()} aria-pressed={flagged.has(current.questionId)}>
+                  <Flag aria-hidden="true" className="size-5" />
                 </Button>
-                <Button
-                  onClick={() => goToIndex(currentIndex + 1)}
-                  disabled={currentIndex === questions.length - 1}
-                >
-                  Next
+                <Button aria-label="Next question" onClick={() => goToIndex(currentIndex + 1)} disabled={currentIndex === questions.length - 1}>
+                  <ChevronRight aria-hidden="true" className="size-5" />
                 </Button>
               </div>
             </article>
@@ -683,28 +673,14 @@ export function ExamClient({
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#c8d5e2] bg-white md:hidden">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-          <Button
-            variant="secondary"
-            onClick={() => goToIndex(currentIndex - 1)}
-            disabled={currentIndex === 0}
-            className="min-h-12 flex-1 px-3"
-          >
-            Previous
+          <Button variant="secondary" aria-label="Previous question" onClick={() => goToIndex(currentIndex - 1)} disabled={currentIndex === 0} className="min-h-12 flex-1 px-3">
+            <ChevronLeft aria-hidden="true" className="size-6" />
           </Button>
-          <Button
-            variant="secondary"
-            onClick={() => setMapOpen(true)}
-            className="min-h-12 flex-1 px-3"
-            aria-haspopup="dialog"
-          >
-            {answeredCount}/{questions.length} map
+          <Button variant="secondary" aria-label={`Question map, ${answeredCount} of ${questions.length} answered`} onClick={() => setMapOpen(true)} className="min-h-12 flex-1 px-3" aria-haspopup="dialog">
+            <LayoutGrid aria-hidden="true" className="size-6" />
           </Button>
-          <Button
-            onClick={() => goToIndex(currentIndex + 1)}
-            disabled={currentIndex === questions.length - 1}
-            className="min-h-12 flex-1 px-3"
-          >
-            Next
+          <Button aria-label="Next question" onClick={() => goToIndex(currentIndex + 1)} disabled={currentIndex === questions.length - 1} className="min-h-12 flex-1 px-3">
+            <ChevronRight aria-hidden="true" className="size-6" />
           </Button>
         </div>
       </div>
@@ -746,8 +722,8 @@ export function ExamClient({
           <div className="max-h-[80dvh] w-full overflow-y-auto rounded-t-lg border-t border-[#c8d5e2] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-semibold text-ink">Question map</h2>
-              <Button variant="secondary" onClick={() => setMapOpen(false)}>
-                Close
+              <Button variant="secondary" aria-label="Close" onClick={() => setMapOpen(false)}>
+                <X aria-hidden="true" className="size-5" />
               </Button>
             </div>
             <div className="mt-3">

@@ -6,7 +6,7 @@ type Variant = "accent" | "primary" | "secondary" | "quiet" | "danger" | "invers
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 press rounded-[16px] font-bold tracking-[-0.01em] disabled:cursor-not-allowed disabled:opacity-50 select-none";
+  "relative inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap press rounded-[16px] font-bold tracking-[-0.01em] disabled:cursor-not-allowed disabled:opacity-50 select-none";
 
 const variants: Record<Variant, string> = {
   accent: "lip-accent bg-[var(--cover-amber)] text-brand-deep hover:brightness-105",
@@ -60,8 +60,14 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
     >
-      {loading ? <Spinner /> : null}
-      {children}
+      {loading ? (
+        <>
+          <span className="absolute inset-0 grid place-items-center"><Spinner /></span>
+          <span className="invisible">{children}</span>
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

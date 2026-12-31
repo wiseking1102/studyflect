@@ -34,14 +34,15 @@ export function BookmarkButton({
       onClick={() => void toggle()}
       disabled={busy}
       aria-pressed={bookmarked}
-      className="inline-flex min-h-11 items-center gap-2 rounded-[8px] border border-border-strong bg-surface px-3 text-sm text-ink hover:border-primary disabled:opacity-60"
+      aria-label={bookmarked ? "Remove bookmark" : "Bookmark"}
+      title={bookmarked ? "Remove bookmark" : "Bookmark"}
+      className="inline-grid size-12 place-items-center rounded-[12px] border border-border-strong bg-surface text-ink hover:border-primary disabled:opacity-60"
     >
       <Bookmark
         aria-hidden="true"
-        className="size-4"
+        className="size-5"
         fill={bookmarked ? "currentColor" : "none"}
       />
-      {bookmarked ? "Bookmarked" : "Bookmark"}
     </button>
   );
 }
