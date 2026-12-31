@@ -1,5 +1,4 @@
-import { PRODUCT_NAME } from "@/config/brand";
-import { MARK_PATH, MARK_VIEWBOX, WORD_PATH, WORD_VIEWBOX } from "./logo-paths";
+import { MARK_PATH, MARK_VIEWBOX } from "./logo-paths";
 
 /** The traced mark. The pencil inside it is coloured through design tokens. */
 export function LogoMark({ className = "", tone = "brand" }: { className?: string; tone?: "brand" | "light" }) {
@@ -18,10 +17,10 @@ export function LogoMark({ className = "", tone = "brand" }: { className?: strin
 export function Logo({ tone = "brand", className = "" }: { tone?: "brand" | "light"; className?: string }) {
   return (
     <span className={"inline-flex items-center gap-2.5 " + className}>
-      <LogoMark tone={tone} className="h-7 w-auto" />
-      <svg viewBox={WORD_VIEWBOX} className="h-3.5 w-auto" role="img" aria-label={PRODUCT_NAME}>
-        <path fill={tone === "light" ? "var(--surface)" : "var(--brand-deep)"} fillRule="evenodd" d={WORD_PATH} />
-      </svg>
+      <LogoMark tone={tone} className="h-8 w-auto" />
+      <span className={"font-display text-[1.6rem] font-extrabold leading-none tracking-[-0.045em] " + (tone === "light" ? "text-white" : "text-ink")}>
+        Study<span className={tone === "light" ? "text-[var(--cover-amber)]" : "text-primary"}>Flect</span>
+      </span>
     </span>
   );
 }

@@ -13,7 +13,7 @@ const links = [
 export function SiteHeader() {
   return (
     <header className="frosted sticky top-0 z-30 border-b border-border">
-      <div className="mx-auto flex h-12 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:h-13">
+      <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-5">
         <Link
           href="/"
           className="text-[1.0625rem] font-semibold tracking-[-0.02em] text-ink"
@@ -34,12 +34,12 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href="/sign-up" size="sm" className="text-[0.8125rem]">
+          <ButtonLink href="/sign-up" size="sm" className="text-[0.8125rem] max-[359px]:hidden">
             Start free
           </ButtonLink>
           <details className="group relative md:hidden">
             <summary
-              className="flex size-9 cursor-pointer list-none items-center justify-center rounded-full text-ink/70 transition-colors hover:text-ink [&::-webkit-details-marker]:hidden"
+              className="flex size-12 cursor-pointer list-none items-center justify-center rounded-full text-ink/70 transition-colors hover:text-ink [&::-webkit-details-marker]:hidden"
               aria-label="Open menu"
             >
               <span aria-hidden="true" className="grid gap-[5px]">

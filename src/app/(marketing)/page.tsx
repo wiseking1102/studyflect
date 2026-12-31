@@ -2,7 +2,6 @@ import { Fragment, type CSSProperties } from "react";
 import type { Metadata } from "next";
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { BookOpen, ChevronRight, ClipboardCheck, ListChecks, NotebookPen } from "lucide-react";
 import { Bookshelf } from "@/components/marketing/bookshelf";
 import { HeroBooks } from "@/components/marketing/hero-books";
 import { ScrollScene } from "@/components/marketing/scroll-scene";
@@ -10,6 +9,8 @@ import { StoryBook } from "@/components/marketing/story-book";
 import { SampleQuestionMoment } from "@/components/marketing/sample-question";
 import { ExamPreview } from "@/components/marketing/exam-preview";
 import { ButtonLink } from "@/components/ui/button";
+import { getSettings } from "@/features/settings/server";
+import { naira } from "@/features/settings/schema";
 import { LANDING_SAMPLE } from "@/features/questions/sample";
 import { INDEPENDENCE_NOTICE, PRODUCT_NAME, TAGLINE } from "@/config/brand";
 
@@ -18,17 +19,20 @@ export const metadata: Metadata = {
 };
 
 const FEATURES = [
-  { href: "/how-it-works", icon: ClipboardCheck, colour: "--cover-blue", title: "Full mocks", body: "Four subjects, one clock, the same layout as a CBT screen." },
-  { href: "/subjects", icon: BookOpen, colour: "--cover-teal", title: "Topic practice", body: "Pick a subject and a topic, and get feedback after each answer." },
-  { href: "/how-it-works", icon: ListChecks, colour: "--cover-wine", title: "Every option explained", body: "See why the right answer is right and the others are not." },
-  { href: "/how-it-works", icon: NotebookPen, colour: "--cover-plum", title: "Revision list", body: "Your mistakes collect in one place with a next task." },
+  { href: "/how-it-works", colour: "--cover-blue", title: "Full mocks", body: "Four subjects, one clock, the same layout as a CBT screen." },
+  { href: "/subjects", colour: "--cover-teal", title: "Topic practice", body: "Pick a subject and a topic, and get feedback after each answer." },
+  { href: "/how-it-works", colour: "--cover-wine", title: "Every option explained", body: "See why the right answer is right and the others are not." },
+  { href: "/how-it-works", colour: "--cover-plum", title: "Revision list", body: "Your mistakes collect in one place with a next task." },
 ];
 
 const HERO = { alt: "", sizes: "100vw", priority: true, quality: 75 };
 const { props: wide } = getImageProps({ ...HERO, src: "/media/hero-desk-wide.jpg", width: 2400, height: 1348 });
 const { props: tall } = getImageProps({ ...HERO, src: "/media/hero-desk-tall.jpg", width: 1348, height: 2400 });
 
-export default function LandingPage() {
+export const revalidate = 60;
+
+export default async function LandingPage() {
+  const settings = await getSettings();
   return (
     <>
       <ScrollScene mode="pin">
@@ -41,21 +45,18 @@ export default function LandingPage() {
           <div aria-hidden="true" className="hero-fade" />
           <div className="hero-copy relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-[4svh] text-center">
             <h1 className="hero-title font-extrabold tracking-[-0.045em] text-ink">
-              {"Practise like it is exam day.".split(" ").map((word, index) => (
+              {settings.headline.split(" ").map((word, index) => (
                 <Fragment key={index}>
                   <span className="word" style={{ "--i": index } as CSSProperties}>{word}</span>{" "}
                 </Fragment>
               ))}
             </h1>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-snug text-ink-muted">
-              Computer-based UTME mocks, every option explained, and what to study next.
+              {settings.subheadline}
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5">
-              <ButtonLink href="/sign-up" size="lg">Start free</ButtonLink>
-              <Link href="/how-it-works" className="inline-flex min-h-12 items-center font-semibold text-ink hover:underline">
-                See how a mock runs
-                <ChevronRight aria-hidden="true" className="ml-0.5 size-4" />
-              </Link>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-3 max-[359px]:[&>a]:px-4 max-[359px]:[&>a]:text-sm">
+              <ButtonLink href="/sign-up" size="lg">{settings.ctaLabel}</ButtonLink>
+              <ButtonLink href="/how-it-works" size="lg" variant="secondary">How it works</ButtonLink>
             </div>
           </div>
         </section>
@@ -69,14 +70,13 @@ export default function LandingPage() {
               {FEATURES.map((feature) => (
                 <li key={feature.title} className="rise">
                   <Link href={feature.href} className="lift flex h-full min-h-40 flex-col gap-3 rounded-[20px] border border-white/15 p-6 text-white" style={{ background: `var(${feature.colour})` }}>
-                    <feature.icon aria-hidden="true" className="size-8 text-[var(--cover-amber)]" />
                     <span className="text-[1.25rem] font-bold leading-tight">{feature.title}</span>
                     <span className="text-[0.9375rem] leading-relaxed">{feature.body}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.8125rem] text-brand-mist">No NIN, no registration details, no promises about scores.</p>
+            <p className="mt-6 text-[0.8125rem] text-brand-mist">{settings.trialDays}-day Pro trial, then {naira(settings.priceNaira)}. No card needed to start.</p>
           </div>
         </section>
       </ScrollScene>

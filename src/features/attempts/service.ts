@@ -2,6 +2,7 @@ import "server-only";
 
 import { createAdminSupabase } from "@/lib/supabase/server";
 import { scoreAttempt, buildAttemptResult } from "@/lib/exam/scoring";
+import { getAccess } from "@/features/billing/server";
 import { loadItemDetails } from "@/features/attempts/queries";
 import type { AttemptMode, AttemptResult, OptionKey } from "@/lib/exam/types";
 import type { StartAttemptInput } from "@/lib/validation/schemas";
@@ -74,6 +75,10 @@ export async function startAttempt(
   let topicId: string | null = input.topicId ?? null;
   let configSnapshot: Record<string, unknown> = {};
 
+  if (mode !== "diagnostic" && !(await getAccess(userId)).pro) {
+    return { ok: false, error: "Your free trial has ended. Open the Pro page to continue." };
+  }
+
   if (mode === "mock") {
     const template = await getActiveTemplate(input.templateId);
     if (!template) {
@@ -123,6 +128,11 @@ export async function startAttempt(
         .limit(200);
       const pool = shuffle((data ?? []) as QuestionRow[]);
       selected.push(...pool.slice(0, section.count));
+    }
+    // A short paper gets proportionally less time while the bank grows.
+    const planned = sections.reduce((sum, section) => sum + section.count, 0);
+    if (planned > 0 && selected.length < planned) {
+      durationSeconds = Math.max(60, Math.round((durationSeconds * selected.length) / planned));
     }
   } else if (mode === "diagnostic") {
     const template = await getActiveTemplate(input.templateId, "diagnostic");
